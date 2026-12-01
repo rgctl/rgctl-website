@@ -68,14 +68,22 @@ export function SiteFooter() {
           <p className="text-xs text-[var(--mute)]">
             Built for adoption — star, fork, and open issues on GitHub.
           </p>
-          <a
-            href={GITHUB_REPO}
-            className="text-xs text-[var(--body-strong)] hover:text-[var(--ink)]"
-            target="_blank"
-            rel="noreferrer"
-          >
-            github.com/rgctl/rgctl
-          </a>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/privacy/"
+              className="text-xs text-[var(--body)] hover:text-[var(--ink)]"
+            >
+              Privacy
+            </Link>
+            <a
+              href={GITHUB_REPO}
+              className="text-xs text-[var(--body-strong)] hover:text-[var(--ink)]"
+              target="_blank"
+              rel="noreferrer"
+            >
+              github.com/rgctl/rgctl
+            </a>
+          </div>
         </div>
       </div>
     </footer>
