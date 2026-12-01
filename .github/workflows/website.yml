@@ -56,7 +56,8 @@ jobs:
           RGCTL_REPO: ${{ github.workspace }}/.rgctl-src
           # Apex custom domain https://rgctl.io — no project base path
           NEXT_PUBLIC_BASE_PATH: ""
-          NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ secrets.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-8WJX68J872' }}
+          NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${{ secrets.NEXT_PUBLIC_UMAMI_WEBSITE_ID || 'ebbf1b29-17ac-41b2-aef9-d160b899b38f' }}
+          NEXT_PUBLIC_UMAMI_DOMAINS: rgctl.io,www.rgctl.io
         run: pnpm build
 
       - name: Ensure CNAME in export
