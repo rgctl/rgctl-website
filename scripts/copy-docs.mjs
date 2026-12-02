@@ -176,6 +176,44 @@ Install: \`curl -fsSL https://rgctl.io/install.sh | sh\`
 - \`rgctl check --policy policy.toml\` — declarative architectural policy enforcement
 - \`rgctl completions <bash|zsh|fish|elvish|powershell>\` — shell completion script generation
 
+## Questions
+
+### What is rgctl?
+rgctl is a local, open-source code knowledge graph for coding agents. It indexes a repository once, then answers caller, impact, data-flow, security-reachability, and migration questions in compact JSON.
+Canonical: https://rgctl.io/questions/what-is-rgctl/
+
+### Does rgctl send my code anywhere?
+Core indexing and graph analysis run locally. Network access is used only for explicit operations such as OSV fetching, release downloads, or the agent's own model calls.
+Canonical: https://rgctl.io/questions/does-rgctl-send-my-code-anywhere/
+
+### Which coding agents work with rgctl?
+rgctl ships an agent pack for Cursor, Claude Code, Codex, Antigravity, and the shared .agents format. The CLI and JSON also work with any agent that can run shell commands.
+Canonical: https://rgctl.io/questions/which-coding-agents-work-with-rgctl/
+
+### Can rgctl find every caller before a refactor?
+Within the modeled call graph, yes. rgctl resolves the symbol and walks upstream call edges, including indirect callers and exposed entry points. Dynamic dispatch and external code may be incomplete.
+Canonical: https://rgctl.io/questions/can-rgctl-find-every-caller-before-a-refactor/
+
+### All questions
+
+- https://rgctl.io/questions/what-is-rgctl/
+- https://rgctl.io/questions/does-rgctl-send-my-code-anywhere/
+- https://rgctl.io/questions/which-coding-agents-work-with-rgctl/
+- https://rgctl.io/questions/can-rgctl-find-every-caller-before-a-refactor/
+- https://rgctl.io/questions/can-rgctl-review-a-pull-request/
+- https://rgctl.io/questions/can-rgctl-find-dead-code/
+- https://rgctl.io/questions/can-rgctl-assess-cve-reachability/
+- https://rgctl.io/questions/can-rgctl-generate-a-threat-model/
+- https://rgctl.io/questions/what-languages-does-rgctl-support/
+- https://rgctl.io/questions/
+
+## Algorithms and design
+
+- https://rgctl.io/docs/algorithms/
+- https://rgctl.io/docs/design/
+- https://rgctl.io/docs/analysis-architecture/
+- https://rgctl.io/docs/graph-storage-architecture/
+
 ## Guides
 
 - https://rgctl.io/docs/guides/
@@ -193,8 +231,18 @@ Install: \`curl -fsSL https://rgctl.io/install.sh | sh\`
 - https://rgctl.io/docs/guides/vulnerability-and-osv-analysis/
 - https://rgctl.io/docs/guides/migration-planning/
 
+## Projects
+
+- https://rgctl.io/projects/migiq/
+- https://rgctl.io/projects/pr-reviewer-agent/
+- https://rgctl.io/projects/rgctl-extras/
+- https://rgctl.io/projects/rgctl-mcp/
+- https://rgctl.io/projects/
+
 ## Reference & Architecture
 
+- https://rgctl.io/docs/glossary/
+- https://rgctl.io/security/
 - https://rgctl.io/docs/user-guide/
 - https://rgctl.io/docs/json-api/
 - https://rgctl.io/docs/policy-format/

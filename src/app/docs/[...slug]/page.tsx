@@ -95,7 +95,25 @@ export default async function DocPage({ params }: Props) {
               Edit on GitHub
             </a>
           </p>
-          {guideDemoMeta ? <GuideDemo meta={guideDemoMeta} /> : null}
+          {guideDemoMeta ? (
+            <section className="mb-6 rounded-lg border border-[var(--hairline)] bg-[var(--canvas-soft)] p-5">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--primary)]">
+                In one minute
+              </p>
+              <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-[var(--body)]">
+                {guideDemoMeta.blurb}
+              </p>
+              <p className="mt-2 text-xs text-[var(--mute)]">
+                Watch the recorded agent session below, or skip to the written walkthrough.
+              </p>
+              <a href="#walkthrough" className="mt-3 inline-block text-xs font-medium text-[var(--primary)] underline">
+                Skip to the walkthrough ↓
+              </a>
+            </section>
+          ) : null}
+          <div id="walkthrough">
+            {guideDemoMeta ? <GuideDemo meta={guideDemoMeta} /> : null}
+          </div>
           <article className="prose-docs space-y-4 text-[var(--body)] [&_a]:text-[var(--primary)] [&_a]:underline [&_:not(pre)>code]:rounded [&_:not(pre)>code]:border [&_:not(pre)>code]:border-[var(--hairline)] [&_:not(pre)>code]:bg-[var(--canvas-soft)] [&_:not(pre)>code]:px-1 [&_h1]:font-[family-name:var(--font-serif)] [&_h1]:text-3xl [&_h1]:font-semibold [&_h1]:tracking-tight [&_h1]:text-[var(--ink)] [&_h2]:mt-8 [&_h2]:font-[family-name:var(--font-serif)] [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-[var(--ink)] [&_h3]:mt-6 [&_h3]:font-[family-name:var(--font-serif)] [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-[var(--ink)] [&_h4]:mt-4 [&_h4]:font-[family-name:var(--font-serif)] [&_h4]:text-base [&_h4]:font-semibold [&_h4]:text-[var(--ink)] [&_li]:my-1 [&_p]:leading-relaxed [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-[var(--hairline)] [&_pre]:bg-[var(--code-bg)] [&_pre]:p-3 [&_pre]:font-[family-name:var(--font-mono)] [&_pre]:text-[13px] [&_pre]:leading-[1.55] [&_pre]:text-[var(--tok-plain)] [&_pre_code]:font-[family-name:inherit] [&_pre_code]:text-[length:inherit] [&_table]:w-full [&_table]:text-sm [&_td]:border [&_td]:border-[var(--hairline)] [&_td]:p-2 [&_th]:border [&_th]:border-[var(--hairline)] [&_th]:p-2 [&_th]:text-left">
             <DocMarkdown>{md}</DocMarkdown>
           </article>

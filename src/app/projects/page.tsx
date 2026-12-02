@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   ...socialMetadata({
     title: "Projects in the rgctl family",
     description:
-      "Two projects show the graph doing real work end to end — migIQ for migrations and the PR Reviewer Agent for MR and PR reviews.",
+      "Four projects show the graph doing real work end to end — migIQ, the PR Reviewer Agent, rgctl-extras, and rgctl-mcp.",
     path: "/projects/",
   }),
 };
@@ -33,8 +33,8 @@ export default function ProjectsPage() {
       </h1>
       <p className="mt-3 max-w-2xl text-[var(--body)]">
         rgctl is the engine. These separate projects show what a full workflow
-        looks like once the graph is in place — one for migrations, one for
-        reviews. Open a card for the details, commands, and flow.
+        looks like once the graph is in place — migrations, reviews, reusable
+        skills, and an MCP server. Open a card for the details, commands, and flow.
       </p>
 
       <div className="mt-10 grid gap-5 md:grid-cols-2">

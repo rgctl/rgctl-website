@@ -1,0 +1,60 @@
+1
+00:00:00,180 --> 00:00:03,320
+Architecture
+960,381 nodes · 256 packages · one map
+
+2
+00:00:03,680 --> 00:00:06,820
+Largest district
+67,410 members. Click a building to focus.
+
+3
+00:00:07,180 --> 00:00:10,320
+Inside the district
+1,500 members and the calls between them.
+
+4
+00:00:10,680 --> 00:00:13,820
+Communities
+68 Fast-Leiden communities, named from the code.
+
+5
+00:00:14,180 --> 00:00:17,320
+Community overlay
+The same graph, colored by community.
+
+6
+00:00:17,680 --> 00:00:20,820
+Taint
+795 source-to-sink flows. Pick a function.
+
+7
+00:00:21,180 --> 00:00:24,320
+CFG
+Control flow inside the tainted function.
+
+8
+00:00:24,680 --> 00:00:27,820
+PDG
+Def-use edges and data dependence.
+
+9
+00:00:28,180 --> 00:00:31,320
+Blast radius
+Max blast 25.050 · 1 direct caller · zone 1.
+
+10
+00:00:31,680 --> 00:00:34,820
+Ask
+Natural language → ranked functions + graph evidence.
+
+11
+00:00:35,180 --> 00:00:38,320
+Understand
+Open the source and control flow for the hit.
+
+12
+00:00:38,680 --> 00:00:41,820
+One graph. Every view.
+rgctl.io · local-first code intelligence.
+

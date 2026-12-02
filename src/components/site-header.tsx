@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DiscordIcon, GitHubIcon } from "@/components/social-icons";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { primaryNav } from "@/lib/nav";
@@ -44,7 +43,6 @@ export function SiteHeader() {
           </nav>
         </div>
         <div className="flex items-center gap-2">
-          <ThemeToggle />
           <Button variant="ghost" size="sm" asChild>
             <a href={GITHUB_REPO} target="_blank" rel="noreferrer">
               <GitHubIcon className="h-3.5 w-3.5" />

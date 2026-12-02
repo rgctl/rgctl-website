@@ -47,9 +47,9 @@ export default function PrivacyPage() {
 
         <h2>Local storage</h2>
         <p>
-          The site stores your theme preference and, where applicable, other
-          strictly functional UI preferences in your browser’s local storage.
-          These are not analytics identifiers and are not sent to Umami.
+          The site uses dark mode only and does not store a theme preference.
+          Any strictly functional UI preferences remain local and are not sent
+          to Umami.
         </p>
 
         <h2>Retention</h2>

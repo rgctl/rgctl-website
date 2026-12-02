@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { listDocSlugs } from "@/lib/docs";
 import { listLanguages } from "@/lib/languages";
 import { projects } from "@/lib/projects";
+import { questions } from "@/lib/questions";
 
 export const dynamic = "force-static";
 
@@ -15,8 +16,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/projects/",
     "/demo/",
     "/community/",
+    "/docs/",
     "/docs/guides/",
+    "/docs/algorithms/",
     "/docs/languages/",
+    "/questions/",
+    "/security/",
+    "/docs/glossary/",
   ];
 
   const docPaths = listDocSlugs()
@@ -25,9 +31,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const langPaths = listLanguages().map((l) => `/docs/languages/${l.id}/`);
   const projectPaths = projects.map((p) => `/projects/${p.slug}/`);
+  const questionPaths = questions.map((q) => `/questions/${q.slug}/`);
 
   const all = [
-    ...new Set([...staticPaths, ...projectPaths, ...docPaths, ...langPaths]),
+    ...new Set([...staticPaths, ...projectPaths, ...questionPaths, ...docPaths, ...langPaths]),
   ];
   const now = new Date();
   return all.map((path) => ({

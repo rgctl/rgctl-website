@@ -161,6 +161,22 @@ pnpm agent:record --slug pr-review --agent claude \
   --publish
 ```
 
+### Preflight indexing
+
+The recorder refreshes the fixture before the agent session starts. If the
+fixture already has `.rgctl/`, it runs `rgctl update`; if not, it runs
+`rgctl discover . $DEMO_PREFLIGHT_INDEX_ARGS`. This happens outside the
+recorded video, so the first agent question does not spend its opening seconds
+waiting for a cold or stale graph.
+
+```text
+Preflight: rgctl update (refresh stale graph before recording)
+Graph already current (no files changed)
+```
+
+Keep the index warm before a take. To disable preflight deliberately, set
+`DEMO_PREFLIGHT=0`.
+
 ### All guides
 
 ```bash
