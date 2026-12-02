@@ -86,7 +86,6 @@ export const DOCS_NAV: NavSection[] = [
       { href: "/docs/algorithms/", label: "Algorithms overview" },
       { href: "/docs/design/README/", label: "Design Index" },
       { href: "/docs/glossary/", label: "Glossary" },
-      { href: "/docs/local-tests/", label: "Local test notes" },
       { href: "/security/", label: "Security and trust" },
       { href: "/docs/design/lossless-writeback-architecture/", label: "Lossless CST & Write-Back" },
       { href: "/docs/design/cfg-design/", label: "CFG Architecture" },

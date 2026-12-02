@@ -4,10 +4,7 @@ import { Inter, JetBrains_Mono, Poppins, Source_Serif_4 } from "next/font/google
 import { Analytics } from "@/components/analytics";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import {
-  ThemeProvider,
-  themeInitScript,
-} from "@/components/theme-provider";
+import { ThemeProvider } from "@/components/theme-provider";
 import { SITE_URL, socialMetadata } from "@/lib/seo";
 import "./globals.css";
 
@@ -83,13 +80,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="dark"
       className={`${inter.variable} ${sourceSerif.variable} ${jetbrainsMono.variable} ${poppins.variable} h-full`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col antialiased">
-        <Script id="theme-init" strategy="beforeInteractive">
-          {themeInitScript}
-        </Script>
         <Script
           id="software-application-ld"
           type="application/ld+json"

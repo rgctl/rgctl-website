@@ -145,6 +145,25 @@ const DEMOS: Demo[] = [
     ],
   },
   {
+    id: "vuln",
+    question: "Are we affected by CVE-2022-42004 — and what's the threat path?",
+    label: "vuln",
+    caption: "OSV reachability · OpenVEX · threat model",
+    copyText:
+      "cd your-repo\nrgctl discover . --with-cfg --with-taint --with-security\nrgctl -f json vuln scan --offline\nrgctl -f json vuln threat-model --offline > .rgctl/threat-model.json",
+    lines: [
+      { kind: "cmd", text: "vuln scan --offline" },
+      { kind: "out", text: "{" },
+      { kind: "json", text: '  "cve": "CVE-2022-42004", "status": "affected",' },
+      { kind: "json", text: '  "path": "HTTP entry → JNDI lookup",' },
+      { kind: "out", text: "}" },
+      { kind: "gap" },
+      { kind: "cmd", text: "vuln threat-model --offline" },
+      { kind: "out", text: "✓ OpenVEX affected · 3 STRIDE candidates" },
+      { kind: "json", text: '  { "dfd": 12, "surfaces": 4, "evidence_refs": 38 }' },
+    ],
+  },
+  {
     id: "communities",
     question: "What are the real subsystem boundaries?",
     label: "communities",

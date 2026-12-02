@@ -61,6 +61,7 @@ Canonical: https://rgctl.io/questions/can-rgctl-find-every-caller-before-a-refac
 - https://rgctl.io/questions/can-rgctl-review-a-pull-request/
 - https://rgctl.io/questions/can-rgctl-find-dead-code/
 - https://rgctl.io/questions/can-rgctl-assess-cve-reachability/
+- https://rgctl.io/questions/can-rgctl-generate-a-threat-model/
 - https://rgctl.io/questions/what-languages-does-rgctl-support/
 - https://rgctl.io/questions/
 
@@ -98,22 +99,8 @@ Canonical: https://rgctl.io/questions/can-rgctl-find-every-caller-before-a-refac
 
 ## Reference & Architecture
 
-- https://rgctl.io/docs/local-tests/
 - https://rgctl.io/docs/glossary/
 - https://rgctl.io/security/
-- https://rgctl.io/solutions/
-- https://rgctl.io/compare/
-- https://rgctl.io/compare/grep/
-- https://rgctl.io/compare/lsp/
-- https://rgctl.io/compare/codebase-memory-mcp/
-- https://rgctl.io/compare/graphify/
-- https://rgctl.io/compare/moderne/
-- https://rgctl.io/compare/code-graph-rag/
-- https://rgctl.io/solutions/
-- https://rgctl.io/solutions/ai-code-review/
-- https://rgctl.io/solutions/legacy-modernization/
-- https://rgctl.io/solutions/security-reachability/
-- https://rgctl.io/solutions/platform-engineering/
 - https://rgctl.io/docs/user-guide/
 - https://rgctl.io/docs/json-api/
 - https://rgctl.io/docs/policy-format/

@@ -47,8 +47,8 @@ const capabilityRows = [
         body: "See which lines actually touch a value. Statement slices, field mutations, and branch dominance without reading the whole file; slice builds CFG/PDG lazily, discover --with-cfg prebuilds the archive.",
       },
       {
-        title: "taint · security",
-        body: "Follow untrusted input to the sink. Source→sink paths with --with-taint / --with-security; pair with vuln for OSV/CVE reachability — not just “who calls whom.”",
+        title: "vuln · threat model",
+        body: "Trace untrusted input to the sink, then decide whether an OSV/CVE path is actually reachable. Produce OpenVEX/SARIF and a deterministic threat-model pack with DFD edges and STRIDE candidates.",
       },
     ],
   },

@@ -284,6 +284,51 @@ export const questions: Question[] = [
     ],
   },
   {
+    slug: "can-rgctl-generate-a-threat-model",
+    question: "Can rgctl generate a threat model?",
+    title: "Can rgctl generate a threat model?",
+    description:
+      "rgctl vuln threat-model builds a deterministic threat-model evidence pack with DFD edges, entry points, sinks, and STRIDE candidates from the code graph.",
+    shortAnswer:
+      "Yes. rgctl vuln threat-model builds a deterministic evidence pack from data-flow edges, entry points, sinks, call paths, dependency advisories, and known CVEs. It emits versioned JSON, Markdown, or Mermaid with DFD edges and STRIDE candidates. It is structural evidence for a security team or agent to review, not an LLM-generated claim.",
+    sections: [
+      {
+        heading: "What is in the pack?",
+        body: [
+          "The pack records entry points, sinks, data-flow edges, trust boundaries, and STRIDE candidates with evidence references. When OSV/OpenVEX data is included, known CVEs and their reachability verdicts are part of the same evidence.",
+          "You can render the same evidence as versioned JSON for automation, Markdown for review, or Mermaid for a data-flow diagram.",
+        ],
+      },
+      {
+        heading: "How is it generated?",
+        body: [
+          "The Rust binary builds the structure from the indexed graph and lazy CFG/PDG evidence. It does not ask a model to invent the threat model. An agent can then refine the business context while keeping the deterministic evidence references intact.",
+        ],
+      },
+      {
+        heading: "What should I trust?",
+        body: [
+          "Treat candidates as review leads with provenance, not as a certification. Runtime feature flags, deployment configuration, and systems outside the graph still need separate validation.",
+        ],
+      },
+    ],
+    commands: [
+      "rgctl discover . --with-cfg --with-taint --with-security",
+      "rgctl -f json vuln threat-model --offline > .rgctl/threat-model.json",
+      "rgctl vuln threat-model --offline -o THREAT_MODEL.md",
+    ],
+    limitations: [
+      "Structural evidence does not encode business criticality or runtime feature flags.",
+      "Dynamic dispatch, reflection, and unresolved dependencies can leave gaps.",
+      "STRIDE candidates need security review; a generated pack is not a certification.",
+    ],
+    related: [
+      { href: "/questions/can-rgctl-assess-cve-reachability/", label: "Can rgctl assess CVE reachability?" },
+      { href: "/docs/guides/vulnerability-and-osv-analysis/", label: "Vulnerability and OSV guide" },
+      { href: "/docs/design/threat-model-generation/", label: "Threat-model design" },
+    ],
+  },
+  {
     slug: "what-languages-does-rgctl-support",
     question: "What languages does rgctl support?",
     title: "What languages does rgctl support?",
@@ -383,6 +428,14 @@ const questionExtras: Record<
     guides: [
       { href: "/docs/guides/vulnerability-and-osv-analysis/", label: "Single-advisory analysis" },
       { href: "/docs/guides/vulnerability-reachability/", label: "Batch scanning and SARIF" },
+    ],
+  },
+  "can-rgctl-generate-a-threat-model": {
+    agentPrompt:
+      "Generate a threat model for this repository. Keep the structural evidence and provenance, and separate business assumptions from graph facts.",
+    guides: [
+      { href: "/docs/design/threat-model-generation/", label: "Threat-model design" },
+      { href: "/docs/guides/vulnerability-and-osv-analysis/", label: "Vulnerability and OSV analysis" },
     ],
   },
   "what-languages-does-rgctl-support": {
