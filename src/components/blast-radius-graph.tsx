@@ -10,6 +10,7 @@ export type GraphSceneId =
   | "cpg"
   | "metrics"
   | "taint"
+  | "vuln"
   | "communities"
   | "migration";
 
@@ -335,6 +336,44 @@ const SCENES: Record<GraphSceneId, GraphScene> = {
       { x: 320, y: 280, r: 9, label: "SINK", lx: 334, ly: 276, role: "hit" },
       { x: 70, y: 80, r: 7, label: "input", lx: 84, ly: 76, role: "dim" },
       { x: 70, y: 260, r: 7, label: "CVE tag", lx: 84, ly: 256, role: "dim" },
+    ],
+  },
+
+  vuln: {
+    aria: "CVE reachability path from an OSV advisory to an exposed HTTP entry point",
+    fig: "Fig. vuln · CVE → reachability",
+    stats: "1 CVE · reachable · OpenVEX affected",
+    dimEdges: [
+      "M70,70 C130,75 190,90 250,105",
+      "M70,70 C150,190 240,250 330,285",
+      "M280,110 C330,80 370,75 410,80",
+    ],
+    hotEdges: [
+      "M90,170 C150,145 210,120 280,110",
+      "M280,110 C320,145 350,185 380,220",
+      "M380,220 C330,255 260,270 180,270",
+      "M380,220 C395,170 405,120 410,80",
+    ],
+    particles: [
+      {
+        d: "M90,170 C150,145 210,120 280,110 C320,145 350,185 380,220 C330,255 260,270 180,270",
+        period: 3200,
+        phase: 0,
+      },
+      {
+        d: "M280,110 C330,145 350,185 380,220 C395,170 405,120 410,80",
+        period: 3600,
+        phase: 900,
+      },
+    ],
+    nodes: [
+      { x: 90, y: 170, r: 12, label: "CVE-2022-42004", lx: 16, ly: 196, role: "focus" },
+      { x: 280, y: 110, r: 10, label: "log4j-core 2.17", lx: 298, ly: 102, role: "hit" },
+      { x: 380, y: 220, r: 11, label: "JNDI lookup", lx: 398, ly: 216, role: "hit" },
+      { x: 180, y: 270, r: 10, label: "HTTP entry", lx: 194, ly: 266, role: "hit" },
+      { x: 70, y: 70, r: 7, label: "OSV", lx: 84, ly: 66, role: "dim" },
+      { x: 410, y: 80, r: 8, label: "OpenVEX affected", lx: 306, ly: 56, role: "hit" },
+      { x: 330, y: 300, r: 7, label: "STRIDE: E", lx: 344, ly: 296, role: "dim" },
     ],
   },
 

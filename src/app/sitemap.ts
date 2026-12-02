@@ -3,8 +3,6 @@ import { listDocSlugs } from "@/lib/docs";
 import { listLanguages } from "@/lib/languages";
 import { projects } from "@/lib/projects";
 import { questions } from "@/lib/questions";
-import { comparisons } from "@/lib/comparisons";
-import { solutions } from "@/lib/solutions";
 
 export const dynamic = "force-static";
 
@@ -23,11 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/docs/algorithms/",
     "/docs/languages/",
     "/questions/",
-    "/solutions/",
-    "/compare/",
     "/security/",
     "/docs/glossary/",
-    "/docs/local-tests/",
   ];
 
   const docPaths = listDocSlugs()
@@ -37,11 +32,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const langPaths = listLanguages().map((l) => `/docs/languages/${l.id}/`);
   const projectPaths = projects.map((p) => `/projects/${p.slug}/`);
   const questionPaths = questions.map((q) => `/questions/${q.slug}/`);
-  const comparisonPaths = comparisons.map((c) => `/compare/${c.slug}/`);
-  const solutionPaths = solutions.map((s) => `/solutions/${s.slug}/`);
 
   const all = [
-    ...new Set([...staticPaths, ...projectPaths, ...questionPaths, ...comparisonPaths, ...solutionPaths, ...docPaths, ...langPaths]),
+    ...new Set([...staticPaths, ...projectPaths, ...questionPaths, ...docPaths, ...langPaths]),
   ];
   const now = new Date();
   return all.map((path) => ({

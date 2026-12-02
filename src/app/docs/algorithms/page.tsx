@@ -149,19 +149,20 @@ const layers: Layer[] = [
     ],
   },
   {
-    title: "Taint analysis and vulnerability reachability",
-    question: "How does it decide whether a CVE is actually reachable?",
+    title: "Taint, vulnerability reachability, and threat modeling",
+    question: "How does it decide whether a CVE is reachable and what the threat path is?",
     answer:
-      "Taint analysis propagates untrusted input from sources to sinks, accounting for sanitizers and declared rules. Vulnerability analysis joins OSV advisories, dependency versions, affected symbols, and code paths, then emits OpenVEX and SARIF with an epistemic verdict.",
+      "Taint analysis propagates untrusted input from sources to sinks, accounting for sanitizers and declared rules. Vulnerability analysis joins OSV advisories, dependency versions, affected symbols, and code paths, then emits OpenVEX and SARIF with an epistemic verdict. The same evidence feeds a deterministic threat-model pack: entry points, sinks, DFD edges, and STRIDE candidates with provenance.",
     algorithm:
-      "Source/sink rules → taint propagation and sanitizer neutralization → OSV advisory and lockfile resolution → symbol/call-path reachability → four-state verdict → OpenVEX/SARIF.",
+      "Source/sink rules → taint propagation and sanitizer neutralization → OSV advisory and lockfile resolution → symbol/call-path reachability → four-state verdict → OpenVEX/SARIF. Threat-model generation reuses the same graph and lazy PDG evidence to classify entry points, sinks, and STRIDE candidates; it does not ask a model to invent the graph.",
     implementation:
       "rgctl-analysis taint.rs; rgctl-security osv.rs, vuln_analyze.rs, sarif.rs, threat_model.rs.",
-    cli: "rgctl taint --sink, rgctl vuln fetch|scan|analyze|triage, rgctl deps check",
+    cli: "rgctl taint --sink, rgctl vuln fetch|scan|analyze|triage, rgctl vuln threat-model, rgctl deps check",
     limits:
-      "Unresolved symbols become under_investigation, not a false not_exploitable. Shaded JARs, reflection, generated code, and incomplete lockfiles can hide reachability.",
+      "Unresolved symbols become under_investigation, not a false not_exploitable. Shaded JARs, reflection, generated code, and incomplete lockfiles can hide reachability. Threat-model candidates are structural evidence; business context, runtime flags, and out-of-graph systems still need review.",
     docs: [
       { href: "/docs/design/taint-analysis-design/", label: "Taint and OSV design" },
+      { href: "/docs/design/threat-model-generation/", label: "Threat-model design" },
       { href: "/docs/guides/vulnerability-and-osv-analysis/", label: "Single advisory guide" },
       { href: "/docs/guides/vulnerability-reachability/", label: "Batch scanning guide" },
     ],
