@@ -31,6 +31,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const attr = document.documentElement.getAttribute("data-theme");
     if (attr === "light" || attr === "dark") {
+      // Hydrate the React state from the pre-paint theme attribute.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setThemeState(attr);
       return;
     }

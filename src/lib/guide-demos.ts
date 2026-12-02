@@ -55,7 +55,7 @@ export function listGuideDemoMetas(): GuideDemoMeta[] {
       title: entry.title,
       blurb:
         entry.slug === "cli-command-reference"
-          ? "CLI command taxonomy, canonical verbs, and aliases (VHS walkthrough)."
+          ? "CLI command taxonomy, canonical verbs, and aliases."
           : goalFor(entry),
       youtubeId: getGuideYouTubeId(entry.slug),
     }));

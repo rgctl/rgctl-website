@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { DemoMedia } from "@/components/demo-media";
 import { HeroDemoPanel } from "@/components/hero-demo-panel";
 import { getDemoYouTubeId } from "@/lib/youtube";
+import { DemoTeaser } from "@/components/demo-teaser";
 import { TerminalBlock } from "@/components/terminal";
 import { DISCORD_INVITE, GITHUB_REPO } from "@/lib/utils";
 
@@ -73,13 +74,16 @@ const capabilityRows = [
 
 export default function HomePage() {
   const agentDemoYouTubeId = getDemoYouTubeId("agent");
+  const teaserYouTubeId = getDemoYouTubeId("teaser");
 
   return (
     <>
       <section className="border-b border-[var(--hairline)]">
         <div className="mx-auto max-w-6xl px-4 pb-10 pt-14 sm:px-6 sm:pb-12 sm:pt-20">
-          <Badge className="mb-5">Open source · MIT · runs locally</Badge>
-          <h1 className="max-w-[19ch] font-[family-name:var(--font-serif)] text-[clamp(2rem,4.6vw,2.9rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-[var(--ink)]">
+          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+            <div>
+              <Badge className="mb-5">Open source · MIT · runs locally</Badge>
+              <h1 className="max-w-[19ch] font-[family-name:var(--font-serif)] text-[clamp(2rem,4.6vw,2.9rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-[var(--ink)]">
             Can your coding agent see what breaks before it edits?
           </h1>
           <p className="mt-5 max-w-[62ch] text-[18px] leading-relaxed text-[var(--body)]">
@@ -126,7 +130,10 @@ export default function HomePage() {
                 Read the questions
               </Link>
             </p>
-          </details>
+            </details>
+            </div>
+            <DemoTeaser youtubeId={teaserYouTubeId} />
+          </div>
 
           <div className="mt-12">
             <HeroDemoPanel />

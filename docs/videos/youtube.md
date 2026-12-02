@@ -27,7 +27,8 @@ loaded after the visitor clicks play.
 {
   "demo": {
     "agent": "YOUTUBE_ID_FOR_AGENT_DEMO",
-    "cli": "YOUTUBE_ID_FOR_CLI_DEMO"
+    "cli": "YOUTUBE_ID_FOR_CLI_DEMO",
+    "teaser": "YOUTUBE_ID_FOR_30S_TEASER"
   },
   "videos": {
     "blast-radius-analysis": "YOUTUBE_ID",

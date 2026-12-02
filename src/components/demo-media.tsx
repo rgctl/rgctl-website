@@ -23,9 +23,9 @@ const assets = {
     mp4: "/demos/user-guide-cli.mp4",
     gif: "/demos/user-guide-cli.gif",
     poster: "/brand/user-guide-cli-poster.jpg",
-    label: "CLI walkthrough (VHS)",
+    label: "CLI walkthrough",
     blurb:
-      "Recorded from docs/videos/user-guide-cli.tape — discover, find, callers, blast-radius, Fast-Leiden communities, PageRank, Hybrid CPG, program slicing, clones, semantic search, CI policy gates, PR review & AI agent skills.",
+      "A command-level tour: discover, find, callers, blast-radius, Fast-Leiden communities, PageRank, Hybrid CPG, program slicing, clones, semantic search, CI policy gates, PR review & AI agent skills.",
     alt: "rgctl CLI demo: discover, structured queries, blast-radius, communities, CPG slicing, clones, semantic search, policy gates, and agent skills",
   },
 } as const;

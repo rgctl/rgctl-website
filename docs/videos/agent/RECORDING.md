@@ -142,3 +142,14 @@ For a silent take, replace the audio options with `-an`.
 - The agent says when the graph is stale, a finding is inconclusive, or a symbol is unresolved.
 - The final artifact is concrete: a caller list, a review note, a migration phase, a SARIF file, or a VEX statement.
 - The recording feels like a person getting work done, not a product demo reading a feature list.
+
+## Homepage teaser
+
+The homepage uses a 30-second, silent teaser compressed 2.5× from the first 75
+seconds of the full agent demo. Regenerate it after re-recording `full-demo`:
+
+```bash
+./docs/videos/agent/automation/build-teaser.sh
+```
+
+This writes `public/brand/agent-demo-teaser.mp4` and refreshes the poster.
