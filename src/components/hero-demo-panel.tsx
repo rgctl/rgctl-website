@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   CapabilityGraph,
   type GraphSceneId,
@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 type Demo = {
   id: GraphSceneId;
   label: string;
+  question: string;
   caption: string;
   copyText: string;
   lines: { kind: "cmd" | "out" | "json" | "gap"; text?: string }[];
@@ -19,6 +20,7 @@ type Demo = {
 const DEMOS: Demo[] = [
   {
     id: "blast-radius",
+    question: "What breaks if I change priceShoppingCart?",
     label: "blast-radius",
     caption: "ecommerce-java · impact at depth 2",
     copyText:
@@ -47,6 +49,7 @@ const DEMOS: Demo[] = [
   },
   {
     id: "find",
+    question: "Where is this function actually used?",
     label: "find",
     caption: "exact inventory · typed filters",
     copyText:
@@ -65,6 +68,7 @@ const DEMOS: Demo[] = [
   },
   {
     id: "semantic",
+    question: "Where is the checkout flow implemented?",
     label: "semantic",
     caption: "intent search over the graph",
     copyText:
@@ -84,6 +88,7 @@ const DEMOS: Demo[] = [
   },
   {
     id: "cpg",
+    question: "Which lines actually affect the quantity calculation?",
     label: "slice",
     caption: "lazy CFG/PDG · program slice",
     copyText:
@@ -104,6 +109,7 @@ const DEMOS: Demo[] = [
   },
   {
     id: "metrics",
+    question: "What are the riskiest parts of this codebase?",
     label: "metrics",
     caption: "FastPageRank · churn · hotspots",
     copyText: "rgctl -f json metrics --pagerank\nrgctl -f json metrics --churn",
@@ -122,6 +128,7 @@ const DEMOS: Demo[] = [
   },
   {
     id: "taint",
+    question: "Does untrusted input reach this sink?",
     label: "taint",
     caption: "source → sink · security paths",
     copyText:
@@ -139,6 +146,7 @@ const DEMOS: Demo[] = [
   },
   {
     id: "communities",
+    question: "What are the real subsystem boundaries?",
     label: "communities",
     caption: "Fast-Leiden · hub-stripped",
     copyText:
@@ -158,6 +166,7 @@ const DEMOS: Demo[] = [
   },
   {
     id: "migration",
+    question: "What should we extract first?",
     label: "migration",
     caption: "prioritized plan + review check",
     copyText:
@@ -173,12 +182,16 @@ const DEMOS: Demo[] = [
 ];
 
 export function HeroDemoPanel({ className }: { className?: string }) {
-  const [active, setActive] = useState(DEMOS[0].id);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [copied, setCopied] = useState(false);
-  const demo = useMemo(
-    () => DEMOS.find((d) => d.id === active) ?? DEMOS[0],
-    [active],
-  );
+  const demo = useMemo(() => DEMOS[activeIndex] ?? DEMOS[0], [activeIndex]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveIndex((index) => (index + 1) % DEMOS.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   async function onCopy() {
     await navigator.clipboard.writeText(demo.copyText);
@@ -193,27 +206,31 @@ export function HeroDemoPanel({ className }: { className?: string }) {
         className,
       )}
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--hairline)] px-4 py-3 sm:px-5">
-        <div className="flex flex-wrap gap-1.5">
-          {DEMOS.map((d) => (
-            <button
-              key={d.id}
-              type="button"
-              onClick={() => setActive(d.id)}
-              className={cn(
-                "rounded-md border px-3 py-1 font-[family-name:var(--font-mono)] text-[12px] font-medium transition-colors",
-                d.id === active
-                  ? "border-[var(--chip-border)] bg-[var(--chip)] text-[var(--chip-fg)]"
-                  : "border-[var(--hairline)] bg-[var(--canvas-soft)] text-[var(--body)] hover:border-[var(--mute)] hover:text-[var(--ink)]",
-              )}
-            >
-              {d.label}
-            </button>
-          ))}
+      <div className="border-b border-[var(--hairline)] px-5 py-4 sm:px-6">
+        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--primary)]">
+          Ask your codebase
+        </p>
+        <p className="mt-1.5 font-[family-name:var(--font-serif)] text-xl font-semibold leading-snug text-[var(--ink)] sm:text-2xl">
+          {demo.question}
+        </p>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+          <span className="font-[family-name:var(--font-mono)] text-[11px] text-[var(--mute)]">
+            {demo.caption}
+          </span>
+          <div className="flex gap-1.5" aria-hidden>
+            {DEMOS.map((d, index) => (
+              <span
+                key={d.id}
+                className={cn(
+                  "h-1.5 rounded-full transition-all duration-500",
+                  index === activeIndex
+                    ? "w-5 bg-[var(--primary)]"
+                    : "w-1.5 bg-[var(--hairline)]",
+                )}
+              />
+            ))}
+          </div>
         </div>
-        <span className="hidden font-[family-name:var(--font-mono)] text-[12px] text-[var(--mute)] md:inline">
-          {demo.caption}
-        </span>
       </div>
 
       <div className="grid lg:grid-cols-2">
