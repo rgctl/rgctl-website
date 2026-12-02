@@ -7,7 +7,7 @@
  * Pulled from the rgctl product repo (RGCTL_REPO):
  *   - other published docs (Introduction, user-guide, json-api, …)
  *   - AGENTS.md
- *   - scripts/install.sh
+ *   - scripts/install.sh and scripts/install.ps1
  *
  * Resolve product repo as:
  *   $RGCTL_REPO → ../rgctl → ../rbuilder
@@ -129,12 +129,14 @@ for (const agents of agentsCandidates) {
   }
 }
 
-// install.sh
+// Installers
 if (rgctlRepo) {
-  const installSh = join(rgctlRepo, "scripts/install.sh");
-  if (existsSync(installSh)) {
-    cpSync(installSh, join(publicDir, "install.sh"));
-    console.log(`[copy-docs] ${installSh} → public/install.sh`);
+  for (const name of ["install.sh", "install.ps1"]) {
+    const installer = join(rgctlRepo, "scripts", name);
+    if (existsSync(installer)) {
+      cpSync(installer, join(publicDir, name));
+      console.log(`[copy-docs] ${installer} → public/${name}`);
+    }
   }
 }
 

@@ -9,12 +9,12 @@ import { GITHUB_RELEASES, GITHUB_REPO } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Install",
   description:
-    "Install rgctl from a release binary or build from source. One-line installer for macOS and Linux.",
+    "Install rgctl from a release binary or build from source. One-line installers for macOS, Linux, and Windows.",
   alternates: { canonical: "/install/" },
   ...socialMetadata({
     title: "Install rgctl — a code knowledge graph in one command",
     description:
-      "Download a release binary for macOS or Linux, or build from source. Start indexing your repository in seconds.",
+      "Download a release binary for macOS, Linux, or Windows, or build from source. Start indexing your repository in seconds.",
     path: "/install/",
   }),
 };
@@ -35,13 +35,36 @@ export default function InstallPage() {
       <section className="mt-10 space-y-3">
         <h2 className="text-lg text-[var(--ink)]">Option A — One-line installer</h2>
         <p className="text-sm text-[var(--body)]">
-          macOS / Linux: download the latest release binary into{" "}
-          <code className="font-mono">$HOME/.local/bin</code> (override with{" "}
-          <code className="font-mono">RGCTL_INSTALL_DIR</code>):
+          Download the latest release binary for your platform.
+        </p>
+        <div className="space-y-6">
+          <div className="space-y-3">
+            <h3 className="text-sm font-medium text-[var(--ink)]">macOS / Linux</h3>
+            <p className="text-sm text-[var(--body)]">
+              Installs into <code className="font-mono">$HOME/.local/bin</code>{" "}
+              (override with <code className="font-mono">RGCTL_INSTALL_DIR</code>):
+            </p>
+            <TerminalBlock lines={["curl -fsSL https://rgctl.io/install.sh | sh"]} />
+          </div>
+          <div className="space-y-3">
+            <h3 className="text-sm font-medium text-[var(--ink)]">Windows PowerShell</h3>
+            <p className="text-sm text-[var(--body)]">
+              Installs into{" "}
+              <code className="font-mono">$env:LOCALAPPDATA\rgctl\bin</code>{" "}
+              (override with <code className="font-mono">RGCTL_INSTALL_DIR</code>):
+            </p>
+            <TerminalBlock
+              lines={[
+                "irm https://rgctl.io/install.ps1 | iex",
+              ]}
+            />
+          </div>
+        </div>
+        <p className="text-sm text-[var(--body)]">
+          Then verify the installation and install the agent pack:
         </p>
         <TerminalBlock
           lines={[
-            "curl -fsSL https://rgctl.io/install.sh | sh",
             "rgctl --version",
             "rgctl install --skill --tools cursor,claude,codex,antigravity,agents",
           ]}
