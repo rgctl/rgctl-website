@@ -95,6 +95,34 @@ const transcriptDir = path.resolve(base, value(config, "DEMO_TRANSCRIPT_DIR", "t
 fs.mkdirSync(path.join(workDir, slug), { recursive: true });
 fs.mkdirSync(transcriptDir, { recursive: true });
 
+/**
+ * Refresh the fixture graph before the agent session starts. This is a
+ * recorder preflight, not part of the video: the first agent question should
+ * not spend its opening seconds on a cold or stale index.
+ */
+function preflightIndex() {
+  const enabled = value(config, "DEMO_PREFLIGHT", "1") !== "0";
+  if (!enabled) return;
+  const bin = value(config, "DEMO_RGCTL_BIN", "rgctl");
+  const indexPath = path.join(fixtureDir, ".rgctl");
+  try {
+    if (fs.existsSync(indexPath)) {
+      console.log("Preflight: rgctl update (refresh stale graph before recording)");
+      execFileSync(bin, ["-r", fixtureDir, "update"], { stdio: "inherit" });
+    } else {
+      const indexArgs = value(config, "DEMO_PREFLIGHT_INDEX_ARGS", "-l java --with-git")
+        .split(/\s+/)
+        .filter(Boolean);
+      console.log("Preflight: rgctl discover (build graph before recording)");
+      execFileSync(bin, ["-r", fixtureDir, "discover", ".", ...indexArgs], { stdio: "inherit" });
+    }
+  } catch (error) {
+    console.warn(`Preflight index refresh failed (continuing): ${error.message}`);
+  }
+}
+
+if (!args.transcript && agent === "claude") preflightIndex();
+
 let transcript;
 if (args.transcript) {
   const transcriptPath = path.resolve(process.cwd(), args.transcript);

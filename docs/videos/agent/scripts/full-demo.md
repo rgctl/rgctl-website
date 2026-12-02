@@ -8,7 +8,7 @@
 
 ### 1. Orientation
 
-> I'm new to this repo. Index it and give me a 60-second tour: the main domains, the entry points, and the riskiest code.
+> I'm new to this repo. Give me a 60-second tour: the main domains, the entry points, and the riskiest code.
 
 ### 2. Change plan
 

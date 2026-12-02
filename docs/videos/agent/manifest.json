@@ -393,7 +393,15 @@
       "script": "scripts/full-demo.md",
       "fixture": "example/coolstore-weblogic",
       "questions": 7,
-      "status": "scripted"
+      "status": "recorded",
+      "video": "recordings/full-demo.mp4",
+      "transcript": "transcripts/full-demo.json",
+      "durationSec": 122.8,
+      "recordedWith": "claude",
+      "model": "deepseek-flash",
+      "rgctlVersion": "rgctl v0.4.30 (https://github.com/rgctl/rgctl)",
+      "fixtureCommit": "b5752b9",
+      "recordedAt": "2026-12-02T14:03:46.700Z"
     }
   ]
 }
