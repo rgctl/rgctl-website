@@ -90,14 +90,16 @@ export default function HomePage() {
             </b>
             .
           </p>
-          <TerminalBlock
-            className="mt-8 max-w-3xl"
-            lines={[
-              "curl -fsSL https://rgctl.io/install.sh | sh",
-              "rgctl --version",
-              "rgctl install --skill --tools cursor,claude,codex,antigravity,agents",
-            ]}
-          />
+          <div className="mt-8 grid max-w-4xl gap-4 md:grid-cols-2">
+            <div className="space-y-2">
+              <p className="text-sm font-medium text-[var(--ink)]">macOS / Linux</p>
+              <TerminalBlock lines={["curl -fsSL https://rgctl.io/install.sh | sh"]} />
+            </div>
+            <div className="space-y-2">
+              <p className="text-sm font-medium text-[var(--ink)]">Windows PowerShell</p>
+              <TerminalBlock lines={["irm https://rgctl.io/install.ps1 | iex"]} />
+            </div>
+          </div>
           <p className="mt-2 text-xs text-[var(--mute)]">
             Prefer a release tarball or a source build?{" "}
             <Link href="/install/" className="underline hover:text-[var(--ink)]">

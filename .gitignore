@@ -25,6 +25,7 @@ public/demos/
 
 # copied from rgctl/rgctl at build/dev time
 public/install.sh
+public/install.ps1
 
 # VHS working tree (CoolStore / fixture symlinks)
 docs/videos/.work/
