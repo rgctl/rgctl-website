@@ -111,16 +111,22 @@ export default function HomePage() {
           </p>
           <details className="mt-7 max-w-3xl rounded-lg border border-[var(--hairline)] bg-[var(--canvas-soft)]/60 px-4 py-3">
             <summary className="cursor-pointer text-sm font-medium text-[var(--ink)]">
-              Prefer the terminal? Copy the install command.
+              Prefer the terminal? Copy an install command.
             </summary>
-            <TerminalBlock
-              className="mt-4"
-              lines={[
-                "curl -fsSL https://rgctl.io/install.sh | sh",
-                "rgctl --version",
-                "rgctl install --skill --tools cursor,claude,codex,antigravity,agents",
-              ]}
-            />
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="space-y-2">
+                <p className="text-xs font-medium text-[var(--ink)]">macOS / Linux</p>
+                <TerminalBlock lines={["curl -fsSL https://rgctl.io/install.sh | sh"]} />
+              </div>
+              <div className="space-y-2">
+                <p className="text-xs font-medium text-[var(--ink)]">Windows PowerShell</p>
+                <TerminalBlock lines={["irm https://rgctl.io/install.ps1 | iex"]} />
+              </div>
+            </div>
+            <p className="mt-3 text-xs text-[var(--mute)]">
+              Then run{" "}
+              <code className="font-mono">rgctl install --skill --tools cursor,claude,codex,antigravity,agents</code>.
+            </p>
             <p className="mt-2 text-xs text-[var(--mute)]">
               <Link href="/install/" className="underline hover:text-[var(--ink)]">
                 See all install options
@@ -130,7 +136,7 @@ export default function HomePage() {
                 Read the questions
               </Link>
             </p>
-            </details>
+          </details>
             </div>
             <DemoTeaser youtubeId={teaserYouTubeId} />
           </div>
