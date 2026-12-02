@@ -30,11 +30,11 @@ export default function DemoPage() {
         See rgctl in action
       </h1>
       <p className="mt-3 max-w-2xl text-[var(--body)]">
-        Two ways to see the graph: an agent answering a real change question,
-        and the CLI walkthrough behind the same work.
+        Three ways to see the graph: the dashboard, an agent answering a real
+        change question, and the CLI walkthrough behind the same work.
       </p>
 
-      <Tabs defaultValue="agent" className="mt-10">
+      <Tabs defaultValue="dashboard" className="mt-10">
         <TabsList className="h-auto w-full justify-start rounded-lg border-[var(--hairline)] bg-[var(--canvas-soft)] p-1 sm:w-auto">
           <TabsTrigger value="agent" className="px-4 py-2 text-sm">
             1. Agent walkthrough
@@ -42,7 +42,24 @@ export default function DemoPage() {
           <TabsTrigger value="cli" className="px-4 py-2 text-sm">
             2. CLI walkthrough
           </TabsTrigger>
+          <TabsTrigger value="dashboard" className="px-4 py-2 text-sm">
+            3. Dashboard
+          </TabsTrigger>
         </TabsList>
+
+        <TabsContent value="dashboard" className="mt-6">
+          <p className="max-w-2xl text-sm text-[var(--body)]">
+            Architecture → communities → taint → CFG/PDG → blast radius → Ask,
+            recorded on the 960,381-node metasfresh fixture.
+          </p>
+          <div className="mt-5">
+            <DemoMedia
+              kind="dashboard"
+              className="mx-auto max-w-5xl"
+              caption="rgctl dashboard — the whole graph, the community overlay, taint paths, CFG/PDG, blast radius, and Ask. Recorded on the metasfresh fixture."
+            />
+          </div>
+        </TabsContent>
 
         <TabsContent value="agent" className="mt-6">
           <p className="max-w-2xl text-sm text-[var(--body)]">

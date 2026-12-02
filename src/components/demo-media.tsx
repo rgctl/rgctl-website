@@ -2,7 +2,7 @@ import { withBase, cn } from "@/lib/utils";
 import { YouTubeEmbed } from "@/components/youtube-embed";
 
 type DemoMediaProps = {
-  kind?: "cli" | "agent";
+  kind?: "cli" | "agent" | "dashboard";
   className?: string;
   caption?: string;
   youtubeId?: string;
@@ -18,6 +18,14 @@ const assets = {
     blurb:
       "A coding agent answers a real change question with rgctl: callers, blast radius, external entry points, and a review-ready risk summary.",
     alt: "rgctl agent walkthrough: blast radius and caller analysis",
+  },
+  dashboard: {
+    mp4: "/brand/rgctl-dashboard-tour.mp4",
+    poster: "/brand/rgctl-dashboard-poster.jpg",
+    label: "Dashboard walkthrough",
+    blurb:
+      "The rgctl dashboard on the metasfresh fixture: architecture, communities, taint, CFG/PDG, blast radius, and Ask.",
+    alt: "rgctl dashboard walkthrough: architecture, communities, taint, CFG, PDG, blast radius, and Ask",
   },
   cli: {
     mp4: "/demos/user-guide-cli.mp4",
