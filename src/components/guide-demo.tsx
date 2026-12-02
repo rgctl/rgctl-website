@@ -1,4 +1,5 @@
 import { withBase, cn } from "@/lib/utils";
+import { YouTubeEmbed } from "@/components/youtube-embed";
 import type { GuideDemoMeta } from "@/lib/guide-demos";
 
 type GuideDemoProps = {
@@ -20,18 +21,22 @@ export function GuideDemo({ meta, className }: GuideDemoProps) {
             {meta.title} · {meta.slug === "cli-command-reference" ? "CLI walkthrough (VHS)" : "Agent walkthrough"}
           </span>
         </div>
-        <video
-          className="block h-auto w-full"
-          controls
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          aria-label={`${meta.title}: ${meta.blurb}`}
-        >
-          <source src={mp4} type="video/mp4" />
-        </video>
+        {meta.youtubeId ? (
+          <YouTubeEmbed id={meta.youtubeId} title={`${meta.title}: ${meta.blurb}`} />
+        ) : (
+          <video
+            className="block h-auto w-full"
+            controls
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            aria-label={`${meta.title}: ${meta.blurb}`}
+          >
+            <source src={mp4} type="video/mp4" />
+          </video>
+        )}
       </div>
       <figcaption className="text-sm text-[var(--mute)]">{meta.blurb}</figcaption>
     </figure>

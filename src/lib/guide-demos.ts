@@ -1,10 +1,12 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { getGuideYouTubeId } from "@/lib/youtube";
 
 export type GuideDemoMeta = {
   slug: string;
   title: string;
   blurb: string;
+  youtubeId?: string;
 };
 
 type AgentManifestEntry = {
@@ -55,6 +57,7 @@ export function listGuideDemoMetas(): GuideDemoMeta[] {
         entry.slug === "cli-command-reference"
           ? "CLI command taxonomy, canonical verbs, and aliases (VHS walkthrough)."
           : goalFor(entry),
+      youtubeId: getGuideYouTubeId(entry.slug),
     }));
 }
 
@@ -64,6 +67,7 @@ export function getGuideDemoMeta(slug: string): GuideDemoMeta | null {
 
 /** True when the agent MP4 is present for build-time embedding. */
 export function guideDemoMp4Exists(slug: string): boolean {
+  if (getGuideYouTubeId(slug)) return true;
   const candidates = [
     join(process.cwd(), "public/demos", `guide-${slug}.mp4`),
     join(process.cwd(), "docs/videos/agent/recordings", `${slug}.mp4`),

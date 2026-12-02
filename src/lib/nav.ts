@@ -2,6 +2,7 @@ import { DISCORD_INVITE } from "@/lib/utils";
 
 export const primaryNav = [
   { href: "/docs/guides/", label: "Guides" },
+  { href: "/questions/", label: "Questions" },
   { href: "/docs/languages/", label: "Languages" },
   { href: "/agents/", label: "Agents" },
   { href: "/projects/", label: "Projects" },
@@ -11,6 +12,13 @@ export const primaryNav = [
 
 export const footerLearn = [
   { href: "/docs/guides/", label: "Guides" },
+  { href: "/questions/", label: "Questions" },
+  { href: "/docs/algorithms/", label: "Algorithms" },
+  { href: "/docs/glossary/", label: "Glossary" },
+  { href: "/docs/local-tests/", label: "Local test notes" },
+  { href: "/solutions/", label: "Solutions" },
+  { href: "/compare/", label: "Compare" },
+  { href: "/security/", label: "Security" },
   { href: "/docs/languages/", label: "Languages" },
   { href: "/install/", label: "Install" },
   { href: "/docs/user-guide/", label: "User Guide" },

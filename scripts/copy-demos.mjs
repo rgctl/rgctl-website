@@ -70,7 +70,7 @@ if (existsSync(agentManifestPath) && existsSync(agentRecordings)) {
     // recordings/socials and are intentionally not copied here.
     const from = join(agentRecordings, `${entry.slug}.mp4`);
     if (!existsSync(from)) continue;
-    const destName = `guide-${entry.slug}.mp4`;
+    const destName = entry.slug === "full-demo" ? "agent-demo.mp4" : `guide-${entry.slug}.mp4`;
     cpSync(from, join(destDir, destName));
     copied += 1;
     console.log(`[copy-demos] ${from} → public/demos/${destName}`);

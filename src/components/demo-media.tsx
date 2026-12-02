@@ -1,17 +1,28 @@
 import { withBase, cn } from "@/lib/utils";
+import { YouTubeEmbed } from "@/components/youtube-embed";
 
 type DemoMediaProps = {
-  kind?: "cli";
+  kind?: "cli" | "agent";
   className?: string;
   caption?: string;
+  youtubeId?: string;
   /** Prefer looping GIF instead of HTML5 MP4 video. */
   preferGif?: boolean;
 };
 
 const assets = {
+  agent: {
+    mp4: "/demos/agent-demo.mp4",
+    poster: "/brand/agent-demo-poster.jpg",
+    label: "Agent walkthrough",
+    blurb:
+      "A coding agent answers a real change question with rgctl: callers, blast radius, external entry points, and a review-ready risk summary.",
+    alt: "rgctl agent walkthrough: blast radius and caller analysis",
+  },
   cli: {
     mp4: "/demos/user-guide-cli.mp4",
     gif: "/demos/user-guide-cli.gif",
+    poster: "/brand/user-guide-cli-poster.jpg",
     label: "CLI walkthrough (VHS)",
     blurb:
       "Recorded from docs/videos/user-guide-cli.tape — discover, find, callers, blast-radius, Fast-Leiden communities, PageRank, Hybrid CPG, program slicing, clones, semantic search, CI policy gates, PR review & AI agent skills.",
@@ -23,11 +34,13 @@ export function DemoMedia({
   kind = "cli",
   className,
   caption,
+  youtubeId,
   preferGif = false,
 }: DemoMediaProps) {
   const asset = assets[kind];
   const mp4 = withBase(asset.mp4);
-  const gif = asset.gif ? withBase(asset.gif) : null;
+  const gif = "gif" in asset && asset.gif ? withBase(asset.gif) : null;
+  const poster = withBase(asset.poster);
   const useGif = preferGif && gif;
 
   return (
@@ -41,7 +54,9 @@ export function DemoMedia({
             {asset.label}
           </span>
         </div>
-        {useGif ? (
+        {youtubeId ? (
+          <YouTubeEmbed id={youtubeId} title={asset.alt} poster={poster} />
+        ) : useGif ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={gif}
@@ -58,6 +73,7 @@ export function DemoMedia({
             muted
             playsInline
             preload="metadata"
+            poster={poster}
             aria-label={asset.alt}
           >
             <source src={mp4} type="video/mp4" />
