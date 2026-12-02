@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { DemoMedia } from "@/components/demo-media";
 import { HeroDemoPanel } from "@/components/hero-demo-panel";
+import { getDemoYouTubeId } from "@/lib/youtube";
+import { DemoTeaser } from "@/components/demo-teaser";
 import { TerminalBlock } from "@/components/terminal";
 import { DISCORD_INVITE, GITHUB_REPO } from "@/lib/utils";
 
@@ -45,8 +47,8 @@ const capabilityRows = [
         body: "See which lines actually touch a value. Statement slices, field mutations, and branch dominance without reading the whole file; slice builds CFG/PDG lazily, discover --with-cfg prebuilds the archive.",
       },
       {
-        title: "taint · security",
-        body: "Follow untrusted input to the sink. Source→sink paths with --with-taint / --with-security; pair with vuln for OSV/CVE reachability — not just “who calls whom.”",
+        title: "vuln · threat model",
+        body: "Trace untrusted input to the sink, then decide whether an OSV/CVE path is actually reachable. Produce OpenVEX/SARIF and a deterministic threat-model pack with DFD edges and STRIDE candidates.",
       },
     ],
   },
@@ -71,56 +73,72 @@ const capabilityRows = [
 ] as const;
 
 export default function HomePage() {
+  const agentDemoYouTubeId = getDemoYouTubeId("agent");
+  const teaserYouTubeId = getDemoYouTubeId("teaser");
+
   return (
     <>
       <section className="border-b border-[var(--hairline)]">
         <div className="mx-auto max-w-6xl px-4 pb-10 pt-14 sm:px-6 sm:pb-12 sm:pt-20">
-          <Badge className="mb-5">Open source · MIT · Rust</Badge>
-          <h1 className="max-w-[21ch] font-[family-name:var(--font-serif)] text-[clamp(1.875rem,4.2vw,2.625rem)] font-semibold leading-[1.18] tracking-[-0.015em] text-[var(--ink)]">
-            A code knowledge graph built for agents
+          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+            <div>
+              <Badge className="mb-5">Open source · MIT · runs locally</Badge>
+              <h1 className="max-w-[19ch] font-[family-name:var(--font-serif)] text-[clamp(2rem,4.6vw,2.9rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-[var(--ink)]">
+            Can your coding agent see what breaks before it edits?
           </h1>
-          <p className="mt-5 max-w-[58ch] text-[17.5px] leading-relaxed text-[var(--body)]">
-            Stop making your coding agent grep in the dark. rgctl indexes call
-            paths and dependencies once, then answers impact questions in
-            compact JSON — so Cursor, Claude Code, and Codex use{" "}
-            <b className="font-semibold text-[var(--ink)]">fewer tokens</b> and
-            make{" "}
-            <b className="font-semibold text-[var(--ink)]">
-              fewer confident mistakes
-            </b>
-            .
+          <p className="mt-5 max-w-[62ch] text-[18px] leading-relaxed text-[var(--body)]">
+            rgctl gives a coding agent a map of your codebase — every caller,
+            exposed endpoint, and dependency it needs to understand — before it
+            changes a line. The result is fewer hidden breakages, faster
+            reviews, and less context spent reading files.
           </p>
-          <div className="mt-8 grid max-w-4xl gap-4 md:grid-cols-2">
-            <div className="space-y-2">
-              <p className="text-sm font-medium text-[var(--ink)]">macOS / Linux</p>
-              <TerminalBlock lines={["curl -fsSL https://rgctl.io/install.sh | sh"]} />
-            </div>
-            <div className="space-y-2">
-              <p className="text-sm font-medium text-[var(--ink)]">Windows PowerShell</p>
-              <TerminalBlock lines={["irm https://rgctl.io/install.ps1 | iex"]} />
-            </div>
-          </div>
-          <p className="mt-2 text-xs text-[var(--mute)]">
-            Prefer a release tarball or a source build?{" "}
-            <Link href="/install/" className="underline hover:text-[var(--ink)]">
-              See install options
-            </Link>
-            .
-          </p>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center gap-3">
             <Button size="lg" asChild>
-              <Link href="/install/">
-                Install <ArrowRight className="h-4 w-4" />
+              <Link href="/demo/">
+                Watch the demo <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
             <Button variant="ghost" size="lg" asChild>
-              <a href={GITHUB_REPO} target="_blank" rel="noreferrer">
-                <Star className="h-4 w-4" /> Star on GitHub
-              </a>
+              <Link href="#how-it-works">See how it works</Link>
             </Button>
             <Button variant="link" asChild>
-              <Link href="/demo/">Watch demos →</Link>
+              <Link href="/install/">Install for developers →</Link>
             </Button>
+          </div>
+          <p className="mt-4 text-sm text-[var(--mute)]">
+            Works with Claude Code, Cursor, Codex, and other coding agents.
+            Source analysis runs on your machine.
+          </p>
+          <details className="mt-7 max-w-3xl rounded-lg border border-[var(--hairline)] bg-[var(--canvas-soft)]/60 px-4 py-3">
+            <summary className="cursor-pointer text-sm font-medium text-[var(--ink)]">
+              Prefer the terminal? Copy an install command.
+            </summary>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="space-y-2">
+                <p className="text-xs font-medium text-[var(--ink)]">macOS / Linux</p>
+                <TerminalBlock lines={["curl -fsSL https://rgctl.io/install.sh | sh"]} />
+              </div>
+              <div className="space-y-2">
+                <p className="text-xs font-medium text-[var(--ink)]">Windows PowerShell</p>
+                <TerminalBlock lines={["irm https://rgctl.io/install.ps1 | iex"]} />
+              </div>
+            </div>
+            <p className="mt-3 text-xs text-[var(--mute)]">
+              Then run{" "}
+              <code className="font-mono">rgctl install --skill --tools cursor,claude,codex,antigravity,agents</code>.
+            </p>
+            <p className="mt-2 text-xs text-[var(--mute)]">
+              <Link href="/install/" className="underline hover:text-[var(--ink)]">
+                See all install options
+              </Link>
+              {" · "}
+              <Link href="/questions/" className="underline hover:text-[var(--ink)]">
+                Read the questions
+              </Link>
+            </p>
+          </details>
+            </div>
+            <DemoTeaser youtubeId={teaserYouTubeId} />
           </div>
 
           <div className="mt-12">
@@ -129,25 +147,92 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section id="how-it-works" className="border-b border-[var(--hairline)] bg-[var(--canvas-soft)]/60">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+          <div className="max-w-3xl">
+            <h2 className="font-[family-name:var(--font-serif)] text-2xl font-semibold tracking-tight text-[var(--ink)]">
+              What is rgctl?
+            </h2>
+            <p className="mt-3 text-[17px] leading-relaxed text-[var(--body)]">
+              rgctl is an index of how your code connects. Build it once, then
+              let an agent ask what calls a function, what breaks if it changes,
+              which routes expose it, or whether a vulnerable path is actually
+              reachable.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {[
+              {
+                step: "01",
+                title: "Index once",
+                body: "Tree-sitter and Rust build a typed graph of symbols, calls, dependencies, routes, and data flow. No repeated full-repo reading.",
+              },
+              {
+                step: "02",
+                title: "Ask what connects",
+                body: "The agent asks in natural language or JSON: callers, blast radius, communities, slices, vulnerable paths, migration order.",
+              },
+              {
+                step: "03",
+                title: "Prove the change",
+                body: "Review paths, policy checks, and tests start from graph evidence instead of a blank diff.",
+              },
+            ].map((item) => (
+              <div key={item.step} className="rounded-lg border border-[var(--hairline)] bg-[var(--surface)] p-5">
+                <span className="font-mono text-[11px] text-[var(--mute)]">{item.step}</span>
+                <h3 className="mt-2 font-[family-name:var(--font-serif)] text-lg font-semibold text-[var(--ink)]">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--body)]">{item.body}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["Fewer broken changes", "External endpoints and indirect callers are visible before the edit."],
+              ["Faster reviews", "Reviewers start with a risk summary, not a blank diff."],
+              ["Lower AI cost", "Compact graph answers replace whole-file context."],
+              ["Safer migrations", "Dependency order and reachability evidence guide the plan."],
+            ].map(([title, body]) => (
+              <div key={title} className="rounded border border-[var(--hairline)] p-4">
+                <h3 className="text-sm font-semibold text-[var(--ink)]">{title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-[var(--body)]">{body}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 rounded-lg border border-[var(--hairline)] bg-[var(--surface)] p-5">
+            <h3 className="font-[family-name:var(--font-serif)] text-lg font-semibold text-[var(--ink)]">
+              Does my code leave my machine?
+            </h3>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--body)]">
+              Core indexing and analysis run locally. Network access is limited
+              to explicit operations such as OSV fetching, release downloads, or
+              the coding agent&apos;s own model calls. Your agent&apos;s data policy still applies.
+            </p>
+            <Link href="/questions/does-rgctl-send-my-code-anywhere/" className="mt-3 inline-block text-sm font-medium text-[var(--primary)] underline">
+              Read the local-execution answer →
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="border-b border-[var(--hairline)] bg-[var(--canvas-soft)]/60">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-5xl">
             <h2 className="mb-3 font-[family-name:var(--font-serif)] text-2xl font-semibold tracking-tight text-[var(--ink)]">
-              See it run in a real terminal
+              See an agent use it
             </h2>
             <p className="mb-8 max-w-[65ch] text-[var(--body)]">
-              77-second VHS walkthrough on the in-tree{" "}
-              <code className="font-[family-name:var(--font-mono)] text-[0.9em] text-[var(--ink)]">
-                ecommerce-java
-              </code>{" "}
-              fixture — sub-second indexing, call-graph lookups, upstream blast
-              radius, Fast-Leiden communities, Hybrid CPG program slicing,
-              structural clones, offline semantic search, policy gates,
-              and AI agent skill installation.
+              Seven questions, one continuous agent session: orientation,
+              change planning, data flow, architecture, migration, review, and
+              CVE reachability. The agent chooses the rgctl commands and carries
+              graph evidence forward instead of rereading the repository.
             </p>
             <DemoMedia
-              kind="cli"
-              caption="Recorded from docs/videos/user-guide-cli.tape — discover, status, find, callers, blast-radius, communities, PageRank, CPG slicing, clones, semantic search, policy gates & agent skills."
+              kind="agent"
+              youtubeId={agentDemoYouTubeId}
+              caption="Agent walkthrough — the same question-to-evidence format used in the feature guides. The CLI tour lives on the demo page."
             />
           </div>
         </div>
@@ -156,7 +241,7 @@ export default function HomePage() {
       <section className="border-b border-[var(--hairline)]">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
           <h2 className="mb-3 font-[family-name:var(--font-serif)] text-2xl font-semibold tracking-tight text-[var(--ink)]">
-            Why rgctl instead of grep?
+            Why not just let the agent grep?
           </h2>
           <p className="mb-8 max-w-[62ch] text-[var(--body)]">
             Text search shows where a string appears — not what breaks when you
@@ -213,8 +298,13 @@ export default function HomePage() {
           </div>
           <div className="mt-10">
             <h3 className="mb-3 font-[family-name:var(--font-serif)] text-lg font-semibold text-[var(--ink)]">
-              Battle-tested at scale
+              What have we observed locally?
             </h3>
+            <p className="mb-5 max-w-2xl text-sm leading-relaxed text-[var(--mute)]">
+              Single-machine observations, not a controlled benchmark. Times
+              vary with hardware, repository state, and indexing options. Run
+              the same commands on your own checkout before drawing conclusions.
+            </p>
             <ul className="grid gap-3 text-sm text-[var(--body)] sm:grid-cols-2 lg:grid-cols-3">
               <li className="rounded-[4px] border border-[var(--hairline)] p-4">
                 <b className="font-semibold text-[var(--ink)]">Linux kernel</b>{" "}
@@ -229,7 +319,7 @@ export default function HomePage() {
                 <b className="font-semibold text-[var(--ink)]">
                   Zero-cold-touch mmap queries
                 </b>{" "}
-                on RGCL v2 columnar snapshots + content-addressed{" "}
+                on the columnar snapshot + content-addressed{" "}
                 <code className="font-mono text-xs">FileFacts</code> cache &{" "}
                 <code className="font-mono text-xs">rgctl watch</code>
               </li>
@@ -249,7 +339,7 @@ export default function HomePage() {
       <section className="border-b border-[var(--hairline)]">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
           <h2 className="mb-3 font-[family-name:var(--font-serif)] text-2xl font-semibold tracking-tight text-[var(--ink)]">
-            What sets it apart
+            How does rgctl go deeper?
           </h2>
           <p className="mb-10 max-w-[62ch] text-[var(--body)]">
             Most code graphs stop at symbols, callers, and impact. rgctl adds
@@ -292,7 +382,7 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-2 lg:items-center">
           <div className="space-y-4">
             <h2 className="font-[family-name:var(--font-serif)] text-2xl font-semibold tracking-tight text-[var(--ink)] sm:text-3xl">
-              From prompt → graph facts → edit
+              How do I use it with my agent?
             </h2>
             <p className="text-[var(--body)]">
               Install the agent pack (
@@ -320,14 +410,60 @@ export default function HomePage() {
               </Link>
             </Button>
           </div>
-          <TerminalBlock
-            lines={[
-              "cd your-repo",
-              "rgctl install --skill --tools cursor",
-              "rgctl discover .",
-              'rgctl -f json blast-radius "priceShoppingCart" --depth 2',
-            ]}
-          />
+          <div className="rounded-lg border border-[var(--hairline)] bg-[var(--canvas-soft)] p-5">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--primary)]">
+              You ask your agent
+            </p>
+            <p className="mt-2 text-[15px] leading-relaxed text-[var(--ink)]">
+              “Before I change priceShoppingCart, find every caller and endpoint
+              in the blast radius.”
+            </p>
+            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--mute)]">
+              The agent runs
+            </p>
+            <pre className="mt-2 overflow-x-auto rounded-lg border border-[var(--hairline)] bg-[var(--code-bg)] p-4 font-[family-name:var(--font-mono)] text-[12px] leading-relaxed text-[var(--tok-plain)]">
+{`rgctl discover .
+rgctl -f json blast-radius "priceShoppingCart" --depth 2`}
+            </pre>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-[var(--hairline)]">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
+          <h2 className="font-[family-name:var(--font-serif)] text-2xl font-semibold tracking-tight text-[var(--ink)]">
+            Where do you want to start?
+          </h2>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {[
+              {
+                title: "I'm evaluating rgctl",
+                body: "See the demo, understand local execution, and read the direct answers.",
+                href: "/questions/",
+                label: "Read the questions",
+              },
+              {
+                title: "I'm a developer",
+                body: "Install the binary, index a repository, and follow the first walkthrough.",
+                href: "/install/",
+                label: "Install rgctl",
+              },
+              {
+                title: "I'm modernizing a legacy system",
+                body: "Check language coverage and the dependency-aware migration planner.",
+                href: "/docs/guides/migration-planning/",
+                label: "See migration planning",
+              },
+            ].map((item) => (
+              <div key={item.title} className="rounded-lg border border-[var(--hairline)] p-5">
+                <h3 className="font-[family-name:var(--font-serif)] text-lg font-semibold text-[var(--ink)]">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--body)]">{item.body}</p>
+                <Link href={item.href} className="mt-3 inline-block text-sm font-medium text-[var(--primary)] underline">
+                  {item.label} →
+                </Link>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

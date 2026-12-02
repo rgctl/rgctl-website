@@ -8,6 +8,8 @@ export const DOCS_NAV: NavSection[] = [
   {
     title: "Start Here & Agent Setup",
     links: [
+      { href: "/docs/", label: "Docs home" },
+      { href: "/questions/", label: "Questions" },
       { href: "/docs/guides/cli-command-reference/", label: "CLI command reference" },
       { href: "/docs/guides/discovering-and-indexing/", label: "Discovering and indexing" },
       { href: "/docs/guides/agent-skill/", label: "Agent pack" },
@@ -81,7 +83,10 @@ export const DOCS_NAV: NavSection[] = [
   {
     title: "Engineering Design",
     links: [
+      { href: "/docs/algorithms/", label: "Algorithms overview" },
       { href: "/docs/design/README/", label: "Design Index" },
+      { href: "/docs/glossary/", label: "Glossary" },
+      { href: "/security/", label: "Security and trust" },
       { href: "/docs/design/lossless-writeback-architecture/", label: "Lossless CST & Write-Back" },
       { href: "/docs/design/cfg-design/", label: "CFG Architecture" },
       { href: "/docs/design/pdg-design/", label: "PDG & Dataflow" },

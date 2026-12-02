@@ -172,6 +172,137 @@ export const projects: Project[] = [
     readmeUrl: "https://github.com/rgctl/pr-reviewer-agent#flow",
     readmeLabel: "pr-reviewer-agent/README.md",
   },
+  {
+    slug: "rgctl-extras",
+    name: "rgctl-extras",
+    kind: "Skills and subagents",
+    status: "Experimental",
+    summary:
+      "A catalog of task-specific skills, graph-native subagents, framework rule packs, and policy presets that compose with the rgctl JSON contract.",
+    description:
+      "Extras keeps fast-moving, opinionated content outside the core binary. It installs skills and subagents into Claude Code, Cursor, Codex, OpenCode, Gemini CLI, and the shared agents format — without patching rgctl at runtime.",
+    tags: ["Skills", "Subagents", "Framework rules", "Policy presets"],
+    details: [
+      {
+        label: "Catalog",
+        value: "4 skills · 10 subagents · 4 framework rule packs · 3 policy presets",
+      },
+      {
+        label: "Examples",
+        value:
+          "rgctl-onboard · rgctl-change-plan · rgctl-tests · rgctl-threat-analyzer · rgctl-migration-planner",
+      },
+      {
+        label: "Adapters",
+        value:
+          "Claude Code · Cursor · Codex · OpenCode · Gemini CLI · shared .agents",
+      },
+      {
+        label: "Requirements",
+        value: "Node.js 18+ · rgctl binary on PATH",
+      },
+    ],
+    terminalTitle: "Explore the catalog",
+    terminalLines: [
+      "npx @rgctl/extras@latest list",
+      "npx @rgctl/extras@latest add rgctl-onboard",
+      "npx @rgctl/extras@latest verify",
+    ],
+    terminalNote:
+      "The installer is dependency-free and performs no network access during install; packs ship in the npm package. Extras is separate from the core binary.",
+    links: [
+      {
+        label: "GitHub repository",
+        href: "https://github.com/rgctl/rgctl-extras",
+        external: true,
+        primary: true,
+      },
+      {
+        label: "npm package",
+        href: "https://www.npmjs.com/package/@rgctl/extras",
+        external: true,
+      },
+      {
+        label: "Core agent pack guide",
+        href: "/docs/guides/agent-skill/",
+      },
+    ],
+    flow: `flowchart LR
+  C["Extras catalog<br/>skills · agents · rules · policies"] --> I["Install into adapter<br/>Claude / Cursor / Codex / OpenCode"]
+  I --> A["Agent asks a focused question"]
+  A --> R["rgctl -f json<br/>stable graph contract"]
+  R --> O["Report, plan, tests, or review"]`,
+    flowNote:
+      "Extras owns the task-specific workflow and prompt; rgctl remains the graph engine and JSON contract.",
+    flowHint: "Extras is an independent catalog, not part of the core binary.",
+    readmeUrl: "https://github.com/rgctl/rgctl-extras#readme",
+    readmeLabel: "rgctl-extras/README.md",
+  },
+  {
+    slug: "rgctl-mcp",
+    name: "rgctl-mcp",
+    kind: "MCP server",
+    status: "Standalone",
+    summary:
+      "A standalone Model Context Protocol server that exposes the installed rgctl binary to MCP clients over stdio or loopback HTTP.",
+    description:
+      "rgctl-mcp owns a repository registry, background indexing jobs, and client onboarding. It does not reimplement graph queries: each tool invokes rgctl through the versioned JSON CLI contract and reads graph artifacts from each repo's .rgctl/.",
+    tags: ["MCP", "stdio + HTTP", "Repository registry", "Background jobs"],
+    details: [
+      {
+        label: "Tools",
+        value:
+          "repos · status · query · impact · flow · insights · review · vuln · index · job",
+      },
+      {
+        label: "Transport",
+        value: "stdio by default · opt-in loopback HTTP with token authentication",
+      },
+      {
+        label: "Index behavior",
+        value: "Background full-profile discover · update · semantic-index · merge",
+      },
+      {
+        label: "Install",
+        value: "npx @rgctl/mcp init · doctor · serve --stdio",
+      },
+    ],
+    terminalTitle: "Connect an MCP client",
+    terminalLines: [
+      "npx -y @rgctl/mcp@latest init",
+      "npx -y @rgctl/mcp@latest doctor",
+      "npx -y @rgctl/mcp@latest serve --stdio",
+    ],
+    terminalNote:
+      "Requires an rgctl binary and a repository you are allowed to index. The server registers repos and launches indexing jobs; graph artifacts stay in {repo}/.rgctl/.",
+    links: [
+      {
+        label: "GitHub repository",
+        href: "https://github.com/rgctl/rgctl-mcp",
+        external: true,
+        primary: true,
+      },
+      {
+        label: "npm package",
+        href: "https://www.npmjs.com/package/@rgctl/mcp",
+        external: true,
+      },
+      {
+        label: "Agent integrations",
+        href: "/agents/",
+      },
+    ],
+    flow: `flowchart LR
+  A["MCP client<br/>Claude / Cursor / Codex"] -->|stdio or HTTP| M["rgctl-mcp"]
+  M -->|spawn| R["rgctl binary"]
+  R --> G[".rgctl/ graph"]
+  M --> J["Registry + background jobs"]`,
+    flowNote:
+      "The MCP server is a client-facing gateway; rgctl stays the graph engine and the repo-local artifacts remain the source of truth.",
+    flowHint: "Standalone project, not part of the rgctl core repository.",
+    readmeUrl: "https://github.com/rgctl/rgctl-mcp#readme",
+    readmeLabel: "rgctl-mcp/README.md",
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {
