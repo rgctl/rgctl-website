@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 type YouTubeConfig = {
-  demo?: { agent?: string; cli?: string };
+  demo?: { agent?: string; cli?: string; teaser?: string };
   videos?: Record<string, string>;
 };
 
@@ -23,7 +23,7 @@ function load(): YouTubeConfig {
   return cached;
 }
 
-export function getDemoYouTubeId(kind: "agent" | "cli"): string | undefined {
+export function getDemoYouTubeId(kind: "agent" | "cli" | "teaser"): string | undefined {
   const id = load().demo?.[kind]?.trim();
   return id || undefined;
 }

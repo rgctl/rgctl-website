@@ -5,7 +5,6 @@ import { DemoPlayground } from "@/components/demo-playground";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getDemoYouTubeId } from "@/lib/youtube";
 import { socialMetadata } from "@/lib/seo";
-import { GITHUB_REPO } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Demo",
@@ -15,7 +14,7 @@ export const metadata: Metadata = {
   ...socialMetadata({
     title: "See rgctl in action — graph queries in a real terminal",
     description:
-      "A 77-second terminal walkthrough plus interactive agent scenarios: discovery, blast radius, CPG slices, and JSON queries.",
+      "A terminal walkthrough plus interactive agent scenarios: discovery, blast radius, CPG slices, and JSON queries.",
     path: "/demo/",
   }),
 };
@@ -75,7 +74,7 @@ export default function DemoPage() {
               kind="cli"
               youtubeId={cliYouTubeId}
               className="mx-auto max-w-5xl"
-              caption="CLI walkthrough (VHS) — the command surface behind the agent workflow."
+              caption="CLI walkthrough — the command surface behind the agent workflow."
             />
           </div>
         </TabsContent>

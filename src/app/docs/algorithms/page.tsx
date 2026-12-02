@@ -322,7 +322,7 @@ export default function AlgorithmsPage() {
           The agent runs
         </p>
         <pre className="mt-2 overflow-x-auto rounded-lg border border-[var(--hairline)] bg-[var(--code-bg)] p-3 font-[family-name:var(--font-mono)] text-[12px] text-[var(--tok-plain)]">
-          rgctl -f json blast-radius "priceShoppingCart" --depth 3
+          rgctl -f json blast-radius &quot;priceShoppingCart&quot; --depth 3
         </pre>
       </div>
 
