@@ -15,7 +15,7 @@ Install: `curl -fsSL https://rgctl.io/install.sh | sh`
 - Hybrid CPG / CFG / PDG: `rgctl slice` builds single-function CFG/PDG lazily on demand; `discover --with-cfg` pre-builds the full repo archive (`.rgctl/analysis/cfg_pdg.archive.bin`)
 - Cross-language MRO (`relations -e overrides`), SCIP overlay (`discover --scip`), frameworks / DI routes
 - Lossless Red-Green CST streams (`discover --lossless` → `source.rgcs.bin` + `trivia.rgct.bin`) and byte-exact `rgctl writeback` (`verify`, `export`, `patch`)
-- Semantic search over functions and docs
+- Semantic search over functions and docs (three embedder families: compiled vocab, sign-hash, neural ONNX/code-daemon; 1-bit SimHash + optional diffusion + late fusion)
 - OSV / vuln reachability, OpenVEX PURLs, and SARIF 2.1.0 (`rgctl vuln fetch|scan|analyze|triage`, `rgctl deps check`, `-f sarif`)
 - Agent pack via `rgctl install --skill` (core `rgctl` + `/rgctl:review` · `/rgctl:vuln` · `/rgctl:migrate`)
 
@@ -67,10 +67,42 @@ Canonical: https://rgctl.io/questions/can-rgctl-find-every-caller-before-a-refac
 
 ## Algorithms and design
 
+The algorithms page maps the source-to-graph pipeline and each analysis layer to its algorithm, implementation, CLI, limits, and design document.
+
 - https://rgctl.io/docs/algorithms/
 - https://rgctl.io/docs/design/
 - https://rgctl.io/docs/analysis-architecture/
 - https://rgctl.io/docs/graph-storage-architecture/
+
+### Key design documents
+
+- https://rgctl.io/docs/design/tier1-callable-identity/
+- https://rgctl.io/docs/design/scip-overlay-design/
+- https://rgctl.io/docs/design/call-bindings/
+- https://rgctl.io/docs/design/framework-extraction-design/
+- https://rgctl.io/docs/design/blast-radius-design/
+- https://rgctl.io/docs/design/dependency-cycles-design/
+- https://rgctl.io/docs/design/cfg-design/
+- https://rgctl.io/docs/design/dominance-design/
+- https://rgctl.io/docs/design/pdg-design/
+- https://rgctl.io/docs/design/program-slicing-design/
+- https://rgctl.io/docs/design/hybrid-cpg-plan/
+- https://rgctl.io/docs/design/taint-analysis-design/
+- https://rgctl.io/docs/design/threat-model-generation/
+- https://rgctl.io/docs/design/dead-code-design/
+- https://rgctl.io/docs/design/complexity-metrics-design/
+- https://rgctl.io/docs/design/clone-detection-design/
+- https://rgctl.io/docs/design/semantic-search-design/
+- https://rgctl.io/docs/design/migration-planner-design/
+- https://rgctl.io/docs/design/ci-policy-checks-design/
+- https://rgctl.io/docs/design/graph-diff-design/
+- https://rgctl.io/docs/design/co-change-design/
+- https://rgctl.io/docs/design/multi-repo-merge-design/
+- https://rgctl.io/docs/design/incremental-watch-design/
+- https://rgctl.io/docs/design/lossless-writeback-architecture/
+- https://rgctl.io/docs/design/value-origins/
+- https://rgctl.io/docs/design/local-value-flow/
+- https://rgctl.io/docs/design/environment-flow/
 
 ## Guides
 
