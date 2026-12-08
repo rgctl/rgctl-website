@@ -1,57 +1,57 @@
 import { DISCORD_INVITE } from "@/lib/utils";
 
 export const primaryNav = [
-  { href: "/docs/guides/", label: "Guides" },
-  { href: "/questions/", label: "Questions" },
-  { href: "/docs/languages/", label: "Languages" },
-  { href: "/agents/", label: "Agents" },
-  { href: "/projects/", label: "Projects" },
-  { href: "/demo/", label: "Demo" },
-  { href: "/community/", label: "Community" },
+  { href: "/docs/guides/", key: "primary.guides" },
+  { href: "/questions/", key: "primary.questions" },
+  { href: "/docs/languages/", key: "primary.languages" },
+  { href: "/agents/", key: "primary.agents" },
+  { href: "/projects/", key: "primary.projects" },
+  { href: "/demo/", key: "primary.demo" },
+  { href: "/community/", key: "primary.community" },
 ] as const;
 
 export const footerLearn = [
-  { href: "/docs/guides/", label: "Guides" },
-  { href: "/questions/", label: "Questions" },
-  { href: "/docs/algorithms/", label: "Algorithms" },
-  { href: "/docs/glossary/", label: "Glossary" },
-  { href: "/security/", label: "Security" },
-  { href: "/docs/languages/", label: "Languages" },
-  { href: "/install/", label: "Install" },
-  { href: "/docs/user-guide/", label: "User Guide" },
+  { href: "/docs/guides/", key: "primary.guides" },
+  { href: "/questions/", key: "footer.questions" },
+  { href: "/docs/algorithms/", key: "footer.algorithms" },
+  { href: "/docs/glossary/", key: "footer.glossary" },
+  { href: "/security/", key: "footer.security" },
+  { href: "/docs/languages/", key: "footer.languages" },
+  { href: "/install/", key: "footer.install" },
+  { href: "/docs/user-guide/", key: "footer.userGuide" },
 ] as const;
 
 export const footerAgents = [
-  { href: "/agents/", label: "Agent overview" },
-  { href: "/projects/", label: "Projects" },
-  { href: "/docs/AGENTS/", label: "AGENTS.md" },
-  { href: "/docs/json-api/", label: "JSON API" },
+  { href: "/agents/", key: "footer.agentOverview" },
+  { href: "/projects/", key: "footer.projects" },
+  { href: "/docs/AGENTS/", key: "footer.agentsMd" },
+  { href: "/docs/json-api/", key: "footer.jsonApi" },
 ] as const;
 
 export const footerContribute = [
   {
     href: DISCORD_INVITE,
-    label: "Discord",
+    key: "footer.discord",
     external: true,
   },
   {
     href: "https://github.com/rgctl/rgctl/blob/main/CONTRIBUTING.md",
-    label: "Contributing",
+    key: "footer.contributing",
     external: true,
   },
   {
     href: "https://github.com/rgctl/rgctl/issues",
-    label: "Issues",
+    key: "footer.issues",
     external: true,
   },
   {
     href: "https://github.com/rgctl/rgctl/discussions",
-    label: "Discussions",
+    key: "footer.discussions",
     external: true,
   },
   {
     href: "https://github.com/rgctl/rgctl/releases",
-    label: "Releases",
+    key: "footer.releases",
     external: true,
   },
 ] as const;

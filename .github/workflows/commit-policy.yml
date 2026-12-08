@@ -1,0 +1,38 @@
+# Commit policy — DCO sign-off and no AI attribution trailers.
+#
+# Mirrors the product repository's commit-policy job. Runs on every pull
+# request so missing `Signed-off-by:` lines or tool-injected AI trailers fail
+# before review.
+
+name: Commit policy
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: commit-policy-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  commit-policy:
+    name: DCO sign-off & no AI commit trailers
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check PR commits for DCO sign-off and no AI trailers
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 scripts/check-no-ai-commit-trailers.py \
+            --require-dco \
+            --range "${BASE_SHA}..${HEAD_SHA}"

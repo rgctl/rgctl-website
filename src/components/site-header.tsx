@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { DiscordIcon, GitHubIcon } from "@/components/social-icons";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,7 @@ import { cn, DISCORD_INVITE, GITHUB_REPO } from "@/lib/utils";
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const t = useTranslations("nav");
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--hairline)] bg-[var(--canvas)]/92 backdrop-blur">
@@ -36,7 +38,7 @@ export function SiteHeader() {
                       : "border border-transparent text-[var(--body)] hover:text-[var(--ink)]",
                   )}
                 >
-                  {item.label}
+                  {t(item.key)}
                 </Link>
               );
             })}
@@ -76,7 +78,7 @@ export function SiteHeader() {
             href={item.href}
             className="whitespace-nowrap rounded-[3px] px-2 py-1 text-xs text-[var(--body)]"
           >
-            {item.label}
+            {t(item.key)}
           </Link>
         ))}
       </nav>

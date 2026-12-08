@@ -2,7 +2,7 @@
 
 This directory is the historical Charm VHS source. The current guide videos are the
 coding-agent recordings under `docs/videos/agent/`; `scripts/copy-demos.mjs` copies those
-into `public/demos/` at build time. The old VHS MP4s have been removed.
+into `public/media/videos/` at build time. The old VHS MP4s have been removed.
 
 **Excluded (by design):**
 
@@ -50,7 +50,7 @@ Requires: `vhs`, `jq`, `ffmpeg` with `subtitles` (`brew install vhs jq ffmpeg-fu
 | `guides/<slug>.tape` | VHS script (generated) |
 | `guides/<slug>.srt` | Caption cues (generated; retime after first record if needed) |
 | `guides/<slug>-no-captions.mp4` | Raw recording |
-| `guides/<slug>.mp4` | Captioned deliverable → `public/demos/guide-<slug>.mp4` |
+| `guides/<slug>.mp4` | Captioned deliverable → `public/media/videos/guide-<slug>.mp4` |
 | `scripts/gen-guide-tapes.mjs` | Scene catalog → tape + srt |
 | `scripts/prep-coolstore.sh` | Symlinks + CoolStore discover/semantic |
 | `scripts/record-guide.sh` | `vhs` one slug |
@@ -62,7 +62,7 @@ Requires: `vhs`, `jq`, `ffmpeg` with `subtitles` (`brew install vhs jq ffmpeg-fu
 
 ## Site wiring
 
-- `scripts/copy-demos.mjs` copies `docs/videos/guides/*.mp4` (captioned) into `public/demos/guide-<slug>.mp4`
+- `scripts/copy-demos.mjs` copies `docs/videos/guides/*.mp4` (captioned) into `public/media/videos/guide-<slug>.mp4`
 - Guide pages (`/docs/guides/<slug>/`) render `<GuideDemo>` above the markdown when the MP4 exists
 
 After recording, commit the captioned `guides/<slug>.mp4` files (skip bulky `*-no-captions.*` and `.gif` if desired — both are gitignored by default).
@@ -81,3 +81,20 @@ ffprobe -v error -show_entries format=duration -of csv=p=0 \
 ```
 
 To change commands or caption copy, edit `scripts/gen-guide-tapes.mjs` and regenerate.
+
+## Localized sidecars
+
+English recordings are the masters. Do not create a full MP4 copy per locale by default.
+
+Use:
+
+```text
+docs/videos/agent/recordings/<slug>.mp4       English master
+content/i18n/<locale>/videos/captions/<slug>.vtt
+content/i18n/<locale>/videos/transcripts/<slug>.json
+content/i18n/<locale>/videos/scripts/<slug>.md
+public/media/captions/<slug>/<locale>.vtt     deployed caption sidecar
+public/i18n/<locale>/images/                  localized posters/screenshots
+```
+
+A localized voiceover is a separate reviewed track, not a replacement for the English master. Keep technical commands and identifiers in English.

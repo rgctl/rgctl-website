@@ -1,5 +1,5 @@
 /**
- * Copy demo media into public/demos/.
+ * Copy demo media into public/media/videos/.
  * Prefer local docs/videos/, then RGCTL_REPO/docs/videos/ for the homepage CLI showcase.
  * Guide demos are the agent recordings under docs/videos/agent/recordings/<slug>.mp4.
  */
@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const siteRoot = join(here, "..");
-const destDir = join(siteRoot, "public/demos");
+const destDir = join(siteRoot, "public/media/videos");
 
 function resolveRgctlRepo() {
   const candidates = [
@@ -55,7 +55,7 @@ for (const [rel, name] of files) {
   }
   cpSync(from, join(destDir, name));
   copied += 1;
-  console.log(`[copy-demos] ${from} → public/demos/${name}`);
+  console.log(`[copy-demos] ${from} → public/media/videos/${name}`);
 }
 
 // Agent recordings are the current guide demos. The old VHS files are no
@@ -73,7 +73,7 @@ if (existsSync(agentManifestPath) && existsSync(agentRecordings)) {
     const destName = entry.slug === "full-demo" ? "agent-demo.mp4" : `guide-${entry.slug}.mp4`;
     cpSync(from, join(destDir, destName));
     copied += 1;
-    console.log(`[copy-demos] ${from} → public/demos/${destName}`);
+    console.log(`[copy-demos] ${from} → public/media/videos/${destName}`);
   }
 }
 
@@ -82,7 +82,7 @@ const cliVhs = join(siteRoot, "docs/videos/user-guide-cli.mp4");
 if (existsSync(cliVhs)) {
   cpSync(cliVhs, join(destDir, "guide-cli-command-reference.mp4"));
   copied += 1;
-  console.log(`[copy-demos] ${cliVhs} → public/demos/guide-cli-command-reference.mp4`);
+  console.log(`[copy-demos] ${cliVhs} → public/media/videos/guide-cli-command-reference.mp4`);
 }
 
 if (copied === 0) {
