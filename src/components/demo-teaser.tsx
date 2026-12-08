@@ -24,7 +24,7 @@ export function DemoTeaser({ youtubeId, className }: DemoTeaserProps) {
           <YouTubeEmbed
             id={youtubeId}
             title="rgctl dashboard walkthrough"
-            poster={withBase("/brand/rgctl-dashboard-poster.jpg")}
+            poster={withBase("/media/posters/rgctl-dashboard-poster.jpg")}
           />
         ) : (
           <video
@@ -35,10 +35,10 @@ export function DemoTeaser({ youtubeId, className }: DemoTeaserProps) {
             loop
             playsInline
             preload="metadata"
-            poster={withBase("/brand/rgctl-dashboard-poster.jpg")}
+            poster={withBase("/media/posters/rgctl-dashboard-poster.jpg")}
             aria-label="rgctl dashboard walkthrough: architecture, communities, taint, CFG, PDG, blast, and Ask"
           >
-            <source src={withBase("/brand/rgctl-dashboard-tour.mp4")} type="video/mp4" />
+            <source src={withBase("/media/videos/rgctl-dashboard-tour.mp4")} type="video/mp4" />
           </video>
         )}
       </div>

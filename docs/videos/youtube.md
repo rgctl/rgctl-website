@@ -1,7 +1,7 @@
 # YouTube hosting for rgctl videos
 
 The site currently keeps guide recordings in the repository and copies them into
-`public/demos` at build time. That is convenient but expensive: the 23 guide
+`public/media/videos` at build time. That is convenient but expensive: the 23 guide
 videos are hundreds of megabytes, which bloats the repo and the Pages artifact.
 
 YouTube is a better delivery surface for most public marketing videos, provided

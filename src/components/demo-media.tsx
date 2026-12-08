@@ -12,25 +12,25 @@ type DemoMediaProps = {
 
 const assets = {
   agent: {
-    mp4: "/demos/agent-demo.mp4",
-    poster: "/brand/agent-demo-poster.jpg",
+    mp4: "/media/videos/agent-demo.mp4",
+    poster: "/media/posters/agent-demo-poster.jpg",
     label: "Agent walkthrough",
     blurb:
       "A coding agent answers a real change question with rgctl: callers, blast radius, external entry points, and a review-ready risk summary.",
     alt: "rgctl agent walkthrough: blast radius and caller analysis",
   },
   dashboard: {
-    mp4: "/brand/rgctl-dashboard-tour.mp4",
-    poster: "/brand/rgctl-dashboard-poster.jpg",
+    mp4: "/media/videos/rgctl-dashboard-tour.mp4",
+    poster: "/media/posters/rgctl-dashboard-poster.jpg",
     label: "Dashboard walkthrough",
     blurb:
       "The rgctl dashboard on the metasfresh fixture: architecture, communities, taint, CFG/PDG, blast radius, and Ask.",
     alt: "rgctl dashboard walkthrough: architecture, communities, taint, CFG, PDG, blast radius, and Ask",
   },
   cli: {
-    mp4: "/demos/user-guide-cli.mp4",
-    gif: "/demos/user-guide-cli.gif",
-    poster: "/brand/user-guide-cli-poster.jpg",
+    mp4: "/media/videos/user-guide-cli.mp4",
+    gif: "/media/videos/user-guide-cli.gif",
+    poster: "/media/posters/user-guide-cli-poster.jpg",
     label: "CLI walkthrough",
     blurb:
       "A command-level tour: discover, find, callers, blast-radius, Fast-Leiden communities, PageRank, Hybrid CPG, program slicing, clones, semantic search, CI policy gates, PR review & AI agent skills.",
