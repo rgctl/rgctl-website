@@ -69,7 +69,7 @@ export function getGuideDemoMeta(slug: string): GuideDemoMeta | null {
 export function guideDemoMp4Exists(slug: string): boolean {
   if (getGuideYouTubeId(slug)) return true;
   const candidates = [
-    join(process.cwd(), "public/demos", `guide-${slug}.mp4`),
+    join(process.cwd(), "public/media/videos", `guide-${slug}.mp4`),
     join(process.cwd(), "docs/videos/agent/recordings", `${slug}.mp4`),
   ];
   return candidates.some((p) => existsSync(p));

@@ -11,11 +11,25 @@ pnpm install
 pnpm dev                 # local site
 pnpm build               # static export into out/
 pnpm lint
+pnpm check:i18n          # locale catalog completeness / empty-value check
+pnpm check:commit-policy # DCO sign-off + no AI attribution trailers
 pnpm check:agent-videos  # manifest / script / recording validation
 pnpm agent:record:all    # record every script that is not already recorded or VHS
 ```
 
 The product repository is normally a sibling checkout at `../rbuilder` (override with `RGCTL_REPO`). The demos use `rgctl` from that checkout or from `PATH`.
+
+## Website i18n and new languages
+
+The site uses **next-intl**. English is the only published locale and stays unprefixed.
+
+- Locale registry, catalogs, request config: [`src/i18n/`](src/i18n/README.md)
+- Localized docs: [`content/i18n/`](content/i18n/README.md)
+- Localized assets: [`public/i18n/`](public/i18n/README.md)
+- Shared media/captions: [`public/media/`](public/media/README.md)
+- **Adding a language:** follow [`i18_new_language.md`](i18_new_language.md) step by step.
+
+Do not place translations in `content/docs/`; that tree is generated and wiped. Do not duplicate English video masters per locale; add caption/transcript sidecars instead.
 
 ## Where the video pieces live
 
@@ -45,7 +59,7 @@ docs/videos/agent/
 └── .env.demo.agent.example
 ```
 
-The site copies `recordings/<slug>.mp4` to `public/demos/guide-<slug>.mp4` at build time. `src/lib/guide-demos.ts` reads the agent manifest, and guide pages render the matching video.
+The site copies `recordings/<slug>.mp4` to `public/media/videos/guide-<slug>.mp4` at build time. `src/lib/guide-demos.ts` reads the agent manifest, and guide pages render the matching video.
 
 `docs/videos/` is the historical VHS tree. Do not add new guide videos there.
 
@@ -252,7 +266,7 @@ This is the **recommended two-job setup**: one sequential video batch plus one s
 - **Both pipelines resume.** Video skips `recorded`/`vhs` entries; audio skips an existing `sound/<slug>.mp3` unless `--force`. If one side fails, retry the single item, not the whole batch.
 - **Do not edit scripts while a batch reads them.** Finish question and voiceover script edits first; then start both batches.
 - **Shorts are native renders.** `shorts.mjs` does not crop the guide MP4. It renders `short.html` from the transcript, then muxes `recordings/socials/<slug>.mp4` audio. If the short layout or intro/outro changes, regenerate shorts; do not reuse an old crop.
-- **Guides stay silent.** The website uses `recordings/<slug>.mp4` only. Voiced copies and shorts live under `recordings/socials/` and must never be copied into `public/demos` or used as the guide demo.
+- **Guides stay silent.** The website uses `recordings/<slug>.mp4` only. Voiced copies and shorts live under `recordings/socials/` and must never be copied into `public/media/videos` or used as the guide demo.
 
 After both jobs finish, compose the two outputs:
 
@@ -298,10 +312,10 @@ pnpm check:agent-videos
 pnpm build
 ```
 
-The build copies agent recordings into `public/demos/guide-<slug>.mp4`. Confirm:
+The build copies agent recordings into `public/media/videos/guide-<slug>.mp4`. Confirm:
 
 ```bash
-ls out/demos/guide-*.mp4 | wc -l
+ls out/media/videos/guide-*.mp4 | wc -l
 # 23
 ```
 
@@ -309,7 +323,7 @@ ls out/demos/guide-*.mp4 | wc -l
 
 ### CLI Command Reference exception
 
-The CLI command reference intentionally keeps the old VHS walkthrough. `scripts/copy-demos.mjs` copies `docs/videos/user-guide-cli.mp4` to `public/demos/guide-cli-command-reference.mp4`, and the guide-demo component labels it “CLI walkthrough (VHS)”. Its manifest status is `vhs`, not `recorded`; do not re-record it unless the product decision changes.
+The CLI command reference intentionally keeps the old VHS walkthrough. `scripts/copy-demos.mjs` copies `docs/videos/user-guide-cli.mp4` to `public/media/videos/guide-cli-command-reference.mp4`, and the guide-demo component labels it “CLI walkthrough (VHS)”. Its manifest status is `vhs`, not `recorded`; do not re-record it unless the product decision changes.
 
 ## Common failures
 
@@ -318,6 +332,16 @@ The CLI command reference intentionally keeps the old VHS walkthrough. `scripts/
 - **Agent sees no graph**: confirm `which rgctl`, the fixture `.rgctl/`, and `rgctl status`. The agent’s shell must see the same binary as yours.
 - **PR review has no deltas**: check `.rgctl-base/.rgctl/` and the base/head refs. A PR with an unrelated history will produce empty deltas.
 - **Large media**: recordings are ~5–15 MB each; 23 videos are roughly 250 MB. Prefer re-rendering from a transcript over re-running the model.
+
+## Commit policy
+
+Every PR commit must include a DCO sign-off:
+
+```bash
+git commit -s
+```
+
+The commit policy CI rejects missing `Signed-off-by:` lines and AI-agent attribution trailers such as `Co-Authored-By: Claude` or `Generated with …`. Run `pnpm check:commit-policy` before opening a PR.
 
 ## Do not commit
 

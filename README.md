@@ -68,6 +68,10 @@ NEXT_PUBLIC_UMAMI_DOMAINS=rgctl.io                              # restrict track
 The script is not emitted when the website ID is unset, so the site builds and
 runs without analytics if the secret is missing.
 
+## Contributing
+
+Start with [CONTRIBUTING.md](CONTRIBUTING.md). To add a website language, follow [i18_new_language.md](i18_new_language.md) step by step.
+
 ## Editing guides
 
 Edit markdown under **`docs/guides/`** in this repository. Links from the product repo (`rgctl/rgctl`) should point at `https://rgctl.io/docs/guides/…` rather than in-tree paths.

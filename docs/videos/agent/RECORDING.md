@@ -152,4 +152,4 @@ seconds of the full agent demo. Regenerate it after re-recording `full-demo`:
 ./docs/videos/agent/automation/build-teaser.sh
 ```
 
-This writes `public/brand/agent-demo-teaser.mp4` and refreshes the poster.
+This writes `public/media/videos/agent-demo-teaser.mp4` and refreshes the poster.

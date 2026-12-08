@@ -1,0 +1,45 @@
+{
+  "nav": {
+    "primary": {
+      "guides": "Guides",
+      "questions": "Questions",
+      "languages": "Languages",
+      "agents": "Agents",
+      "projects": "Projects",
+      "demo": "Demo",
+      "community": "Community"
+    },
+    "footer": {
+      "learn": "Learn",
+      "guides": "Guides",
+      "questions": "Questions",
+      "algorithms": "Algorithms",
+      "glossary": "Glossary",
+      "security": "Security",
+      "languages": "Languages",
+      "install": "Install",
+      "userGuide": "User Guide",
+      "agents": "Agents",
+      "agentOverview": "Agent overview",
+      "projects": "Projects",
+      "agentsMd": "AGENTS.md",
+      "jsonApi": "JSON API",
+      "contribute": "Contribute",
+      "discord": "Discord",
+      "contributing": "Contributing",
+      "issues": "Issues",
+      "discussions": "Discussions",
+      "releases": "Releases"
+    }
+  },
+  "footer": {
+    "tagline": "Open-source code knowledge graph for LLM agents — accurate answers, fewer tokens.",
+    "license": "MIT License",
+    "adoption": "Built for adoption — star, fork, and open issues on GitHub.",
+    "privacy": "Privacy"
+  },
+  "meta": {
+    "title": "rgctl — code knowledge graph for AI agents",
+    "description": "Open-source code knowledge graph for LLM agents. Index once, query compact JSON — blast radius, structured find/callers, semantic search, migration planning."
+  }
+}
