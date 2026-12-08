@@ -25,6 +25,7 @@ The product repository is normally a sibling checkout at `../rgctl` or `../rbuil
 
 ```bash
 pnpm check:i18n
+pnpm check:commit-policy
 pnpm lint
 pnpm build
 ```
@@ -51,6 +52,31 @@ The site uses **next-intl** with English as the only published locale. English U
 **To add a language, follow [i18_new_language.md](i18_new_language.md) step by step.** That guide covers the locale registry, message catalog, request config, route shells, localized docs, media/captions, SEO, and validation.
 
 Do not add a locale by only translating `messages/en.json`. A locale is published only when its UI, pages, docs, and assets are complete and reviewed.
+
+## Commit policy
+
+Every PR is checked for:
+
+- **DCO sign-off** on every non-merge commit
+- **No AI-agent attribution trailers** (agent co-author lines, generated-with banners, agent emails)
+
+Sign every commit:
+
+```bash
+git commit -s -m "your message"
+```
+
+The sign-off must be:
+
+```text
+Signed-off-by: Your Name <you@example.com>
+```
+
+Do not add `Co-Authored-By: Claude`, `Generated with …`, or similar tool attribution. The CI job mirrors the product repository's commit policy:
+
+```bash
+pnpm check:commit-policy
+```
 
 ## Pull requests
 
