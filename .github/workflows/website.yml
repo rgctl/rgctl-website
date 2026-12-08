@@ -55,6 +55,9 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
+      - name: Validate i18n catalogs
+        run: pnpm check:i18n
+
       - name: Validate agent video scripts
         run: pnpm check:agent-videos
 

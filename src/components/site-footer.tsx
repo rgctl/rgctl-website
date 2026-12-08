@@ -4,6 +4,7 @@ import {
   footerContribute,
   footerLearn,
 } from "@/lib/nav";
+import { getTranslations } from "next-intl/server";
 import { GITHUB_REPO } from "@/lib/utils";
 
 function FooterCol({
@@ -45,7 +46,17 @@ function FooterCol({
   );
 }
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const t = await getTranslations("nav");
+  const footer = await getTranslations("footer");
+  const withLabels = (
+    items: readonly { href: string; key: string; external?: boolean }[],
+  ) =>
+    items.map((item) => ({
+      ...item,
+      label: t(item.key),
+    }));
+
   return (
     <footer className="mt-auto border-t border-[var(--hairline)] bg-[var(--canvas)]">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
@@ -54,26 +65,30 @@ export function SiteFooter() {
             rgctl
           </p>
           <p className="max-w-xs text-sm text-[var(--body)]">
-            Open-source code knowledge graph for LLM agents — accurate answers,
-            fewer tokens.
+            {footer("tagline")}
           </p>
-          <p className="font-mono text-[11px] text-[var(--mute)]">MIT License</p>
+          <p className="font-mono text-[11px] text-[var(--mute)]">
+            {footer("license")}
+          </p>
         </div>
-        <FooterCol title="Learn" items={footerLearn} />
-        <FooterCol title="Agents" items={footerAgents} />
-        <FooterCol title="Contribute" items={footerContribute} />
+        <FooterCol title={t("footer.learn")} items={withLabels(footerLearn)} />
+        <FooterCol title={t("footer.agents")} items={withLabels(footerAgents)} />
+        <FooterCol
+          title={t("footer.contribute")}
+          items={withLabels(footerContribute)}
+        />
       </div>
       <div className="border-t border-[var(--hairline)]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <p className="text-xs text-[var(--mute)]">
-            Built for adoption — star, fork, and open issues on GitHub.
+            {footer("adoption")}
           </p>
           <div className="flex items-center gap-4">
             <Link
               href="/privacy/"
               className="text-xs text-[var(--body)] hover:text-[var(--ink)]"
             >
-              Privacy
+              {footer("privacy")}
             </Link>
             <a
               href={GITHUB_REPO}

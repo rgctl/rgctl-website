@@ -8,7 +8,7 @@ type GuideDemoProps = {
 };
 
 export function GuideDemo({ meta, className }: GuideDemoProps) {
-  const mp4 = withBase(`/demos/guide-${meta.slug}.mp4`);
+  const mp4 = withBase(`/media/videos/guide-${meta.slug}.mp4`);
 
   return (
     <figure className={cn("mb-8 space-y-3", className)}>
