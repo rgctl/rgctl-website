@@ -12,6 +12,7 @@ pnpm dev                 # local site
 pnpm build               # static export into out/
 pnpm lint
 pnpm check:i18n          # locale catalog completeness / empty-value check
+pnpm check:commit-policy # DCO sign-off + no AI attribution trailers
 pnpm check:agent-videos  # manifest / script / recording validation
 pnpm agent:record:all    # record every script that is not already recorded or VHS
 ```
@@ -331,6 +332,16 @@ The CLI command reference intentionally keeps the old VHS walkthrough. `scripts/
 - **Agent sees no graph**: confirm `which rgctl`, the fixture `.rgctl/`, and `rgctl status`. The agent’s shell must see the same binary as yours.
 - **PR review has no deltas**: check `.rgctl-base/.rgctl/` and the base/head refs. A PR with an unrelated history will produce empty deltas.
 - **Large media**: recordings are ~5–15 MB each; 23 videos are roughly 250 MB. Prefer re-rendering from a transcript over re-running the model.
+
+## Commit policy
+
+Every PR commit must include a DCO sign-off:
+
+```bash
+git commit -s
+```
+
+The commit policy CI rejects missing `Signed-off-by:` lines and AI-agent attribution trailers such as `Co-Authored-By: Claude` or `Generated with …`. Run `pnpm check:commit-policy` before opening a PR.
 
 ## Do not commit
 

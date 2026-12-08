@@ -25,7 +25,8 @@
     "voiceover:shorts": "node docs/videos/agent/voiceover/shorts.mjs",
     "voiceover:shorts:all": "node docs/videos/agent/voiceover/shorts.mjs --all --publish",
     "voiceover:tts:deepseek": "node docs/videos/agent/voiceover/deepseek-tts.mjs",
-    "check:i18n": "node scripts/check-i18n.mjs"
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "check:commit-policy": "python3 scripts/check-no-ai-commit-trailers.py --range origin/main..HEAD --require-dco"
   },
   "dependencies": {
     "@next/third-parties": "^16.2.11",
