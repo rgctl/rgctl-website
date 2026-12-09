@@ -1,0 +1,54 @@
+WEBVTT
+
+NOTE
+Draft zh-CN captions for the silent ci-policy-checks agent recording.
+MIT License; see the repository LICENSE. Fluent review is pending.
+Concise question and answer summaries, not a verbatim transcript.
+
+intro
+00:00:00.600 --> 00:00:03.360
+CI 策略检查
+界面与录屏文字为英文。
+
+opening-change
+00:00:03.880 --> 00:00:07.800
+本分支改动了
+ShoppingCartService
+
+opening-question
+00:00:07.920 --> 00:00:11.720
+与 main 相比，
+是否新增策略违规？
+
+opening-result
+00:00:11.840 --> 00:00:13.040
+未发现新增违规。
+
+triage-question
+00:00:13.240 --> 00:00:14.400
+新增、已有、已解决？
+
+triage-result
+00:00:14.520 --> 00:00:15.640
+各类违规均为 0。
+
+scoping-question
+00:00:15.920 --> 00:00:18.520
+CI 如何只拦截新增违规？
+
+scoping-result
+00:00:18.680 --> 00:00:19.720
+有新增违规就拦截。
+
+fix-question
+00:00:19.960 --> 00:00:22.160
+哪条规则未通过？
+触发的符号或文件是？
+
+fix-result
+00:00:22.280 --> 00:00:23.880
+本次没有未通过的规则。
+
+outro
+00:00:24.360 --> 00:00:27.760
+把代码图交给 Agent。
