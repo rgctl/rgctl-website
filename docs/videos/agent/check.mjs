@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 const base = path.dirname(fileURLToPath(import.meta.url));
 const websiteRoot = path.resolve(base, "../../..");
 const errors = [];
+const allowMissingVideos = process.env.RGCTL_ALLOW_MISSING_VIDEOS === "1";
 
 function fail(message) {
   errors.push(message);
@@ -96,7 +97,11 @@ for (const entry of entries) {
     if (!filePath.startsWith(base + path.sep)) {
       fail(`${label} ${field} path escapes docs/videos/agent: ${entry[field]}`);
     } else if (!existsSync(filePath)) {
-      fail(`${label} ${field} file does not exist: ${entry[field]}`);
+      if (field === "video" && allowMissingVideos) {
+        console.warn(`${label} video not checked out: ${entry[field]} (external hosting mode)`);
+      } else {
+        fail(`${label} ${field} file does not exist: ${entry[field]}`);
+      }
     }
   }
 }

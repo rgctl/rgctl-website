@@ -59,6 +59,8 @@ jobs:
         run: pnpm check:i18n
 
       - name: Validate agent video scripts
+        env:
+          RGCTL_ALLOW_MISSING_VIDEOS: "1"
         run: pnpm check:agent-videos
 
       - name: Build static export
