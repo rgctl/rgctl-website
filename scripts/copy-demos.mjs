@@ -32,7 +32,6 @@ function resolveRgctlRepo() {
 mkdirSync(destDir, { recursive: true });
 
 const files = [
-  ["docs/videos/user-guide-cli.gif", "user-guide-cli.gif"],
   ["docs/videos/user-guide-cli.mp4", "user-guide-cli.mp4"],
 ];
 
@@ -75,6 +74,15 @@ if (existsSync(agentManifestPath) && existsSync(agentRecordings)) {
     copied += 1;
     console.log(`[copy-demos] ${from} → public/media/videos/${destName}`);
   }
+}
+
+// Dashboard source is tracked once under docs/videos/dashboard; the public
+// path is generated so we do not commit the same MP4 twice.
+const dashboardTour = join(siteRoot, "docs/videos/dashboard/rgctl-dashboard-tour.mp4");
+if (existsSync(dashboardTour)) {
+  cpSync(dashboardTour, join(destDir, "rgctl-dashboard-tour.mp4"));
+  copied += 1;
+  console.log(`[copy-demos] ${dashboardTour} → public/media/videos/rgctl-dashboard-tour.mp4`);
 }
 
 // The command reference keeps its historical VHS walkthrough.

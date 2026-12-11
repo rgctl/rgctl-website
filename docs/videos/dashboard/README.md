@@ -42,24 +42,14 @@ node docs/videos/dashboard/build-dashboard-montage.mjs
 
 Outputs:
 
-- `rgctl-dashboard-tour.mp4` — final, 42s, captions burned in
-- `rgctl-dashboard-tour.srt` — caption source
-- `scenes/` — captured states
-- `clips/` and `*-silent.mp4` — intermediates, safe to delete
+- `rgctl-dashboard-tour.mp4` — final, 42s, captions burned in (tracked)
+- `rgctl-dashboard-tour.srt` — caption source (tracked)
+- `scenes/` — captured states (tracked)
+- `clips/` and `*-silent.mp4` — local intermediates; not tracked
 
 This is a local-machine demo, not a benchmark.
 
 ## GIF
 
-A captioned, looping GIF is generated from the final video:
-
-```bash
-ffmpeg -y -i rgctl-dashboard-tour.mp4 \
-  -vf "fps=10,scale=960:-1:flags=lanczos,split[s0][s1];[s0]palettegen=stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=5" \
-  -loop 0 rgctl-dashboard-tour.gif
-```
-
-- 960×540
-- 10 fps
-- 42 seconds, loops
-- ~2.3 MB
+The GIF variant is not tracked or used by the site. If a social GIF is needed,
+generate it locally from the final MP4; do not commit it.

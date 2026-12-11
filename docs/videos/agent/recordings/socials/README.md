@@ -1,15 +1,16 @@
 # Social media exports
 
-Voiced guide copies and vertical shorts live here. They are separate from the
-silent guide recordings used by the website.
+Voiced guide copies and vertical shorts are generated **locally and are not
+committed**. Only voiceover audio and manifests remain in git. They are separate
+from the silent guide recordings used by the website.
 
 ```text
 socials/
-├── <slug>.mp4                    # 16:9 guide + voiceover
+├── <slug>.mp4                    # generated locally; not tracked
 ├── <slug>.voiceover.mp3
 ├── manifest.json
 └── shorts/
-    ├── <slug>.mp4                # native 1080×1920 short + voiceover
+    ├── <slug>.mp4                # generated locally; not tracked
     ├── <slug>.voiceover.wav
     └── manifest.json
 ```

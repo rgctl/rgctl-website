@@ -6,8 +6,6 @@ type DemoMediaProps = {
   className?: string;
   caption?: string;
   youtubeId?: string;
-  /** Prefer looping GIF instead of HTML5 MP4 video. */
-  preferGif?: boolean;
 };
 
 const assets = {
@@ -29,7 +27,6 @@ const assets = {
   },
   cli: {
     mp4: "/media/videos/user-guide-cli.mp4",
-    gif: "/media/videos/user-guide-cli.gif",
     poster: "/media/posters/user-guide-cli-poster.jpg",
     label: "CLI walkthrough",
     blurb:
@@ -43,13 +40,10 @@ export function DemoMedia({
   className,
   caption,
   youtubeId,
-  preferGif = false,
 }: DemoMediaProps) {
   const asset = assets[kind];
   const mp4 = withBase(asset.mp4);
-  const gif = "gif" in asset && asset.gif ? withBase(asset.gif) : null;
   const poster = withBase(asset.poster);
-  const useGif = preferGif && gif;
 
   return (
     <figure className={cn("space-y-3", className)}>
@@ -64,14 +58,6 @@ export function DemoMedia({
         </div>
         {youtubeId ? (
           <YouTubeEmbed id={youtubeId} title={asset.alt} poster={poster} />
-        ) : useGif ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={gif}
-            alt={asset.alt}
-            className="block h-auto w-full"
-            loading="eager"
-          />
         ) : (
           <video
             className="block h-auto w-full"

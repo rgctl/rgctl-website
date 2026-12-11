@@ -266,7 +266,7 @@ This is the **recommended two-job setup**: one sequential video batch plus one s
 - **Both pipelines resume.** Video skips `recorded`/`vhs` entries; audio skips an existing `sound/<slug>.mp3` unless `--force`. If one side fails, retry the single item, not the whole batch.
 - **Do not edit scripts while a batch reads them.** Finish question and voiceover script edits first; then start both batches.
 - **Shorts are native renders.** `shorts.mjs` does not crop the guide MP4. It renders `short.html` from the transcript, then muxes `recordings/socials/<slug>.mp4` audio. If the short layout or intro/outro changes, regenerate shorts; do not reuse an old crop.
-- **Guides stay silent.** The website uses `recordings/<slug>.mp4` only. Voiced copies and shorts live under `recordings/socials/` and must never be copied into `public/media/videos` or used as the guide demo.
+- **Guides stay silent.** The website uses `recordings/<slug>.mp4` only. Voiced copies and shorts are generated locally under `recordings/socials/` (not committed) and must never be copied into `public/media/videos` or used as the guide demo.
 
 After both jobs finish, compose the two outputs:
 
